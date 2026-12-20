@@ -10,6 +10,22 @@ const Login = ({ setAuthMethod, setView }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    if (!email || !password) {
+      setMsg('All fields are required');
+      setTimeout(() => setMsg(''), 2000);
+      return;
+    }
+    if (!emailRegex.test(email)) {
+      setMsg('Please enter a valid email address');
+      setTimeout(() => setMsg(''), 2000);
+      return;
+    }
+    if (password.length < 8) {
+      setMsg('Password must be at least 8 characters long');
+      setTimeout(() => setMsg(''), 2000);
+      return;
+    }
     try { 
       const response = await fetch(`${import.meta.env.VITE_API_URL}/auth/login`, {
         method: 'POST',
@@ -29,7 +45,8 @@ const Login = ({ setAuthMethod, setView }) => {
         setView('home');
       } else {
         console.error('Login failed:', data);
-        // Handle login failure (e.g., show error message)
+        setMsg(data?.message);
+        setTimeout(() => setMsg(''), 2000);
       }
     } catch (error) { console.error('Error during login:', error); }
   };
@@ -55,6 +72,9 @@ const Login = ({ setAuthMethod, setView }) => {
       <div className='flex gap-3 items-center w-full'>
         <input type="checkbox" id="showPass" className='cursor-pointer' onChange={() => setShowPass(!showPass)} />
         <label htmlFor="showPass" className='cursor-pointer text-sm text-ink font-medium'>Show Password</label>
+      </div>
+      <div className='w-full text-crimson h-6 text-sm font-medium'>
+        <small>{msg}</small>
       </div>
       <button type='submit' className='bg-oxford cursor-pointer active:scale-90 hover:bg-oxford-dark text-white font-medium text-sm rounded-md py-1.5 px-3 w-full transition-colors mt-5'>Sign In</button>
       <small className='text-xs text-ink-muted'>Don't have an account? <span className='text-oxford cursor-pointer hover:underline' onClick={() => setAuthMethod('signup')}>Sign Up</span></small>

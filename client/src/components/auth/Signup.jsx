@@ -48,7 +48,7 @@ const Signup = ({ setAuthMethod, setView }) => {
             const data = await response.json();
             if (response.ok) {
                 console.log('Registration successful:', data);
-                // Handle successful registration (e.g., store token, redirect, etc.)
+                
                 localStorage.setItem('isLoggedIn', 'true');
                 localStorage.setItem('user', JSON.stringify(data.student));
                 setIsLoggedIn(true);

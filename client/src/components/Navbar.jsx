@@ -23,7 +23,25 @@ const Navbar = ({ activeView, onNavigate }) => {
     setMobileOpen(false); // Close mobile menu after navigation
     setMenuOpen(false); // Close dropdown menu after navigation
   };
-
+  const handleLogout = async () => {
+    try {
+      const res = await fetch(`${import.meta.env.VITE_API_URL}/auth/logout`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+      });
+      if (res.ok) {
+        setMenuOpen(false);
+        setIsLoggedIn(false);
+        localStorage.removeItem('isLoggedIn');
+        localStorage.removeItem('user');
+        location.reload(); // Refresh the page to reset the state
+      }
+    } catch (error) {
+      console.error('Error during logout:', error);
+    }
+  }
   return (
     <header className='sticky top-0 z-10 w-full bg-(--color-canvas)/90 backdrop-blur-md border-b border-line'>
       <div className='max-w-7xl mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-8'>
@@ -119,13 +137,7 @@ const Navbar = ({ activeView, onNavigate }) => {
                   <button
                     type="button"
                     role="menuitem"
-                    onClick={() => {
-                      setMenuOpen(false);
-                      setIsLoggedIn(false);
-                      localStorage.removeItem('isLoggedIn');
-                      localStorage.removeItem('user');
-                      location.reload(); // Refresh the page to reset the state
-                    }}
+                    onClick={handleLogout}
                     className="w-full px-4 py-2 text-left text-sm text-crimson hover:bg-surface-muted flex items-center gap-2.5 cursor-pointer"
                   >
                     <LogOut className="w-4 h-4" aria-hidden="true" />
@@ -143,7 +155,7 @@ const Navbar = ({ activeView, onNavigate }) => {
             className="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-md border border-line text-ink hover:bg-surface-muted   cursor-pointer"
           >
             {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            
+
           </button>
         </div>
       </div>
@@ -157,8 +169,8 @@ const Navbar = ({ activeView, onNavigate }) => {
               type="button"
               onClick={() => handleNav(item.id)}
               className={`w-full text-left px-3 py-2.5 rounded-md text-sm font-medium cursor-pointer ${activeView === item.id
-                  ? 'bg-oxford/10 text-oxford font-semibold'
-                  : 'text-ink hover:bg-surface-muted'
+                ? 'bg-oxford/10 text-oxford font-semibold'
+                : 'text-ink hover:bg-surface-muted'
                 }`}
             >
               {item.label}
@@ -168,8 +180,8 @@ const Navbar = ({ activeView, onNavigate }) => {
             type="button"
             onClick={() => handleNav('tests')}
             className={`w-full text-left px-3 py-2.5 rounded-md text-sm font-medium cursor-pointer ${activeView === 'tests'
-                ? 'bg-oxford/10 text-oxford font-semibold'
-                : 'text-ink hover:bg-surface-muted'
+              ? 'bg-oxford/10 text-oxford font-semibold'
+              : 'text-ink hover:bg-surface-muted'
               }`}
           >
             Timed Tests
