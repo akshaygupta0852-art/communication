@@ -1,0 +1,87 @@
+@import 'tailwindcss';
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+  --color-paper: #F9F8F6;
+  --color-surface: #FFFFFF;
+  --color-surface-muted: #F2EFE9;
+  --color-line: #E5E0D8;
+  --color-ink: #1A1816;
+  --color-ink-muted: #5C564E;
+  --color-oxford: #1B3B6F;
+  --color-oxford-hover: #142D57;
+  --color-bronze: #8C5A2B;
+  --color-forest: #1E5631;
+  --color-crimson: #991B1B;
+  --height-dynamic: 100dvh;
+}
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+  }
+
+  .font-mono-nums {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-oxford);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+:root {
+  /* Font Families */
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Color Palette - Surfaces & Borders */
+  --color-canvas: #F9F8F6;          /* Archival Paper (60%) */
+  --color-surface: #FFFFFF;         /* Surface White (30%) */
+  --color-surface-muted: #F2EFE9;   /* Warm Alabaster */
+  --color-border: #E5E0D8;          /* Hairline Line */
+
+  /* Color Palette - Text */
+  --color-text-primary: #1A1816;    /* Antique Ink */
+  --color-text-secondary: #5C564E;  /* Muted Ink */
+
+  /* Color Palette - Accents & States */
+  --color-accent-primary: #1B3B6F;  /* Oxford Navy (10%) */
+  --color-accent-hover: #142D57;    /* Oxford Navy Hover */
+  --color-accent-streak: #8C5A2B;   /* Burnished Bronze */
+  --color-status-success: #1E5631;  /* Forest Ink */
+  --color-status-danger: #991B1B;   /* Crimson */
+
+  /* Reference Border Width (from PDF spec) */
+  --border-width-hairline: 1px;
+}
+
+
+*::-webkit-scrollbar{
+  display: none;
+}
