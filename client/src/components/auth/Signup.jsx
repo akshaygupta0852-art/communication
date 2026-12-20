@@ -15,20 +15,26 @@ const Signup = ({ setAuthMethod, setView }) => {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        const emailRegex  = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-        if(!username || !rollNo || !email || !password || !branch) {
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+        if (!username || !rollNo || !email || !password || !branch) {
             setMsg('All fields are required');
-            setTimeout(()=> setMsg(''), 2000);
+            setTimeout(() => setMsg(''), 2000);
             return;
         }
-        if(!emailRegex.test(email)) {
+        if (!emailRegex.test(email)) {
             setMsg('Please enter a valid email address');
-            setTimeout(()=> setMsg(''), 2000);
+            setTimeout(() => setMsg(''), 2000);
             return;
         }
-        if(password.length < 8) {
+        const rollNoRegex = /^0612[A-Z]{2}.{6}$/;
+        if (!rollNoRegex.test(rollNo)) {
+            setMsg('Please enter a valid roll number');
+            setTimeout(() => setMsg(''), 2000);
+            return;
+        }
+        if (password.length < 8) {
             setMsg('Password must be at least 8 characters long');
-            setTimeout(()=> setMsg(''), 2000);
+            setTimeout(() => setMsg(''), 2000);
             return;
         }
         try {
@@ -52,7 +58,7 @@ const Signup = ({ setAuthMethod, setView }) => {
                 setView('home');
             } else {
                 setMsg(data?.message);
-                setTimeout(()=> setMsg(''), 2000);
+                setTimeout(() => setMsg(''), 2000);
                 console.error('Registration failed:', data);
             }
         } catch (error) { console.error('Error during registration:', error); }

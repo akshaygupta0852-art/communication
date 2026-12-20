@@ -4,83 +4,87 @@ const bcrypt = require("bcrypt");
 
 router.post("/login", async (req, res) => {
   try {
-    const { email, password } = req.body;
+    const email = typeof req.body.email === "string" ? req.body.email.trim().toLowerCase() : "";
+    const password = typeof req.body.password === "string" ? req.body.password : "";
 
     if (!email || !password) {
-      return res
-        .status(400)
-        .json({ message: "Email and password are required", type: "error" });
+      return res.status(400).json({ message: "Email and password are required", type: "error" });
     }
 
-    const student = await Students.findOne({ email });
-    if (!student) {
-      return res
-        .status(404)
-        .json({ message: "Student not found", type: "error" });
+    const student = await Students.findOne({ email }).select("+password");
+    if (!student || !student.password) {
+      return res.status(401).json({ message: "Invalid credentials", type: "error" });
     }
+
     const isMatch = await bcrypt.compare(password, student.password);
-
-    const data = await Students.findOne({ email }).select("-password");
     if (!isMatch) {
-      return res
-        .status(401)
-        .json({ message: "Invalid password", type: "error" });
+      return res.status(401).json({ message: "Invalid credentials", type: "error" });
     }
 
-    return res.json({ message: "Login successful", student: data, type: "success" });
+    const safeStudent = await Students.findById(student._id).select("-password -__v").lean();
+    return res.json({ message: "Login successful", student: safeStudent, type: "success" });
   } catch (error) {
     console.error("Error during login:", error);
-    res.status(500).json({ message: "Internal server error", type: "error" });
+    return res.status(500).json({ message: "Internal server error", type: "error" });
   }
 });
 
 router.post("/register", async (req, res) => {
   try {
-    const { username, email, password, rollNo, branch, role } = req.body;
+    const username = typeof req.body.username === "string" ? req.body.username.trim() : "";
+    const email = typeof req.body.email === "string" ? req.body.email.trim().toLowerCase() : "";
+    const password = typeof req.body.password === "string" ? req.body.password : "";
+    const rollNo = typeof req.body.rollNo === "string" ? req.body.rollNo.trim().toUpperCase() : "";
+    const branch = typeof req.body.branch === "string" ? req.body.branch.trim() : "";
 
     if (!username || !email || !password || !rollNo || !branch) {
-      return res
-        .status(400)
-        .json({ message: "All fields are required !", type: "error" });
+      return res.status(400).json({ message: "All fields are required !", type: "error" });
     }
-const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-if(!emailRegex.t)
-    if(password.length < 8) {
-      return res
-        .status(400)
-        .json({ message: "Password must be at least 8 characters long", type: "error" });
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      return res.status(400).json({ message: "Please enter a valid email address !", type: "error" });
+    }
+    if (!/^0612[A-Z]{2}[A-Z0-9]{6}$/.test(rollNo)) {
+      return res.status(400).json({ message: "Please enter a valid roll number !", type: "error" });
+    }
+    if (password.length < 8) {
+      return res.status(400).json({ message: "Password must be at least 8 characters long", type: "error" });
     }
 
-    const existingStudent = await Students.findOne({ email });
-    const existingRollNo = await Students.findOne({ rollNo });
+    const [existingStudent, existingRollNo] = await Promise.all([
+      Students.findOne({ email }).lean(),
+      Students.findOne({ rollNo }).lean(),
+    ]);
+
     if (existingRollNo) {
-      return res
-        .status(409)
-        .json({ message: "This roll number is already registered !", type: "error" });
+      return res.status(409).json({ message: "This roll number is already registered !", type: "error" });
     }
     if (existingStudent) {
-      return res
-        .status(409)
-        .json({ message: "This email is already registered !", type: "error" });
+      return res.status(409).json({ message: "This email is already registered !", type: "error" });
     }
-    const hashedPassword = await bcrypt.hash(password, 10);
 
-    const newStudent = new Students({
+    const hashedPassword = await bcrypt.hash(password, 10);
+    const created = await Students.create({
       username,
       email,
       password: hashedPassword,
       rollNo,
       branch,
-      role: role || "student"
+      role: "student",
     });
 
-    await newStudent.save();
-    const student = await Students.findOne({ email }).select("-password");
-
-    return res.json({ message: "You have been registered successfully as a student !", student, type: "success" });
+    const student = await Students.findById(created._id).select("-password -__v").lean();
+    return res.status(201).json({
+      message: "You have been registered successfully as a student !",
+      student,
+      type: "success",
+    });
   } catch (error) {
+    if (error?.code === 11000) {
+      const field = Object.keys(error.keyPattern || {})[0] || "field";
+      return res.status(409).json({ message: `This ${field} is already registered !`, type: "error" });
+    }
     console.error("Error during registration:", error);
-    res.status(500).json({ message: "Internal server error", type: "error" });
+    return res.status(500).json({ message: "Internal server error", type: "error" });
   }
 });
 
