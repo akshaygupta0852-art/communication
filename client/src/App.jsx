@@ -5,6 +5,7 @@ import Footer from './components/Footer'
 const HomeView = lazy(() => import('./components/HomeView')); // Lazy load HomeView component
 const CurriculumView = lazy(() => import('./components/CurriculumView')); // Lazy load CurriculumView component
 const Auth = lazy(()=> import('./pages/Auth')); // Lazy load Auth page
+const Admin = lazy(() => import('./pages/Admin')); // Lazy load Admin page
 
 const Valid_Views = [
   'home',
@@ -57,7 +58,7 @@ const App = () => {
             {view === 'curriculum' && <CurriculumView />}
             {view === 'library' && <div>Library View</div>}
             {view === 'practice' && <div>Practice View</div>}
-            {view === 'polls' && }
+            {view === 'polls' && <Admin />}
             {view === 'tests' && <div>Tests View</div>}
             {view === 'leaderboard' && <div>Leaderboard View</div>}
           </main>

@@ -2,7 +2,6 @@ const mongoose = require('mongoose');
 
 const syllabusModuleSchema = new mongoose.Schema(
   {
-    id: { type: String, required: true, unique: true },
     week: { type: Number, required: true },
     title: { type: String, required: true },
     category: { type: String, required: true },
