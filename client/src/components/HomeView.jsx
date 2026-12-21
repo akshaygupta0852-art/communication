@@ -1,41 +1,42 @@
 import { ArrowRight, BookOpen, CheckCircle2, FileText, Flame, Timer, Trophy } from 'lucide-react';
-
+import { useData } from '../context/Data.context.jsx';
 
 const HERO_IMG = '/src/assets/images/hero_communication_seminar_1797629890258.jpg';
 const LIBRARY_IMG = '/src/assets/images/library_grammar_archive_1797629889623.jpg';
 const SPEAKING_IMG = '/src/assets/images/practice_public_speaking_1797629892983.jpg';
 const COURTYARD_IMG = '/src/assets/images/campus_debate_courtyard_1797629891293.jpg';
 
-const HomeView = ({ student, stats,     topLeaders, activePoll }) => {
+const HomeView = ({ stats, topLeaders, activePoll , onNavigate }) => {
+    const { student } = useData();
     return (
         <div className="space-y-20 pb-8">
             {/* 1. Editorial Split Hero */}
             <section className="max-w-7xl mx-auto px-5 sm:px-8 pt-10 lg:pt-14">
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
                     <div className="lg:col-span-6 flex flex-col justify-center space-y-6 gsap-hero">
-                        <p className="text-xs font-medium tracking-wide text-[#5C564E]">
-                            First Year Department  College English Initiative
+                        <p className="text-sm font-medium tracking-wide text-ink-muted capitalize">
+                            English Communication Club &middot; First Year Department &middot; AIST &middot; Sagar
                         </p>
-                        <h1 className="font-display text-[clamp(2.4rem,4.4vw,3.85rem)] font-medium leading-[1.08] tracking-tight text-[#1A1816] text-balance">
+                        <h1 className="font-display text-[clamp(2.4rem,4.4vw,3.85rem)] font-medium leading-[1.08] tracking-tight text-ink text-balance">
                             Build fluent, fearless English one day at a time.
                         </h1>
-                        <p className="text-base sm:text-lg text-[#5C564E] leading-relaxed max-w-xl">
+                        <p className="text-base sm:text-lg text-ink-muted leading-relaxed max-w-xl">
                             Follow a structured grammar curriculum, download study PDFs, practice
                             from easy to hard, vote in timed polls, and climb the weekly club leaderboard.
                         </p>
 
                         {student && (
-                            <div className="py-3 px-4 bg-white border border-[#E5E0D8] rounded-md inline-flex flex-wrap items-center gap-x-5 gap-y-2 text-sm w-fit">
-                                <span className="inline-flex items-center gap-1.5 font-medium text-[#8C5A2B]">
+                            <div className="py-3 px-4 bg-white border border-line rounded-md inline-flex flex-wrap items-center gap-x-5 gap-y-2 text-sm w-fit">
+                                <span className="inline-flex items-center gap-1.5 font-medium text-bronze">
                                     <Flame className="w-4 h-4" aria-hidden="true" />
                                     <span className="font-mono-nums">{student.streak}</span> day streak
                                 </span>
-                                <span className="text-[#E5E0D8]" aria-hidden="true">·</span>
-                                <span className="text-[#1A1816]">
+                                <span className="text-line" aria-hidden="true">·</span>
+                                <span className="text-ink">
                                     <span className="font-mono-nums font-semibold">{student.credits}</span> total credits
                                 </span>
-                                <span className="text-[#E5E0D8]" aria-hidden="true">·</span>
-                                <span className="font-mono-nums text-[#5C564E]">{student.rollNo}</span>
+                                <span className="text-line" aria-hidden="true">·</span>
+                                <span className="font-mono-nums text-ink-muted">{student.rollNo}</span>
                             </div>
                         )}
 
@@ -44,7 +45,7 @@ const HomeView = ({ student, stats,     topLeaders, activePoll }) => {
                                 <button
                                     type="button"
                                     onClick={() => onNavigate('practice')}
-                                    className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium text-white bg-[#1B3B6F] hover:bg-[#142D57] rounded-md transition-colors cursor-pointer"
+                                    className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium text-white bg-oxford hover:bg-oxford-hover rounded-md transition-colors cursor-pointer"
                                 >
                                     Continue Practice
                                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -53,7 +54,7 @@ const HomeView = ({ student, stats,     topLeaders, activePoll }) => {
                                 <button
                                     type="button"
                                     onClick={() => onOpenAuth('signup')}
-                                    className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium text-white bg-[#1B3B6F] hover:bg-[#142D57] rounded-md transition-colors cursor-pointer"
+                                    className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium text-white bg-oxford hover:bg-oxford-hover rounded-md transition-colors cursor-pointer"
                                 >
                                     Register with Roll No.
                                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -62,7 +63,7 @@ const HomeView = ({ student, stats,     topLeaders, activePoll }) => {
                             <button
                                 type="button"
                                 onClick={() => onNavigate('library')}
-                                className="inline-flex items-center gap-1.5 px-0 sm:px-3 py-3 text-sm font-medium text-[#1A1816] hover:text-[#1B3B6F] underline underline-offset-4 transition-colors cursor-pointer"
+                                className="inline-flex items-center gap-1.5 px-0 sm:px-3 py-3 text-sm font-medium text-ink hover:text-oxford hover:underline hover:underline-offset-4 transition-colors cursor-pointer"
                             >
                                 Browse PDF Guides
                             </button>
@@ -70,7 +71,7 @@ const HomeView = ({ student, stats,     topLeaders, activePoll }) => {
                     </div>
 
                     <div className="lg:col-span-6 gsap-hero">
-                        <div className="relative h-full min-h-[300px] lg:min-h-[430px] rounded-lg overflow-hidden bg-[#EBE6DF] border border-[#E5E0D8]">
+                        <div className="relative h-full min-h-[300px] lg:min-h-[430px] rounded-lg overflow-hidden bg-[#EBE6DF] border border-line">
                             <img
                                 src={HERO_IMG}
                                 alt="College students participating in a Communication Club English seminar around an oak library table"

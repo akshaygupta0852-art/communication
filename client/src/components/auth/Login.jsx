@@ -82,4 +82,4 @@ const Login = ({ setAuthMethod, setView }) => {
   )
 }
 
-export default Login
+export default Login;

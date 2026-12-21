@@ -1,7 +1,9 @@
 import Navbar from './components/Navbar'
 import { useState, useRef } from 'react';
 import { lazy, Suspense } from 'react';
+import Footer from './components/Footer'
 const HomeView = lazy(() => import('./components/HomeView')); // Lazy load HomeView component
+const CurriculumView = lazy(() => import('./components/CurriculumView')); // Lazy load CurriculumView component
 const Auth = lazy(()=> import('./pages/Auth')); // Lazy load Auth page
 
 const Valid_Views = [
@@ -19,7 +21,11 @@ const Valid_Views = [
 // setting initial view based on URL parameter, defaulting to 'home' if not present or invalid
 
 function getInitialView() {
-  const param = new URLSearchParams(window.location.search).get('view');
+  let param = new URLSearchParams(window.location.search).get('view');
+  if (param === 'auth' && localStorage.getItem('isLoggedIn') === 'true') {
+    location.replace('/'); // Update the URL to remove the 'auth' parameter
+    return 'home';
+  }
   if (param && Valid_Views.includes(param)) {
     return param;
   }
@@ -29,7 +35,6 @@ function getInitialView() {
 const App = () => {
   const [view, setView] = useState(getInitialView);
   const mainRef = useRef(null); // Ref for the main content area to enable scrolling to top on navigation
-
   // handle navigation and update URL without reloading the page
 
   const handleNavigate = (newView) => {
@@ -48,14 +53,15 @@ const App = () => {
       {view === 'auth' ? <Auth setView={setView} /> :
         <><Navbar activeView={view} onNavigate={handleNavigate} />
           <main ref={mainRef} className="flex-1">
-            {view === 'home' && (<HomeView />)}
-            {view === 'curriculum' && <div>Curriculum View</div>}
+            {view === 'home' && (<HomeView onNavigate={handleNavigate} />)}
+            {view === 'curriculum' && <CurriculumView />}
             {view === 'library' && <div>Library View</div>}
             {view === 'practice' && <div>Practice View</div>}
-            {view === 'polls' && <div>Polls View</div>}
+            {view === 'polls' && }
             {view === 'tests' && <div>Tests View</div>}
             {view === 'leaderboard' && <div>Leaderboard View</div>}
           </main>
+          <Footer onNavigate={handleNavigate} />
         </>
       }
     </div>
