@@ -58,7 +58,7 @@ const Login = ({ setAuthMethod, setView }) => {
         <label htmlFor="email" className='block text-sm text-ink font-medium'>Email : </label>
         <input type="email" id="email" placeholder='E.g. john.doe@example.com' className='border border-line outline-none
           text-sm flex-1 rounded-md p-1.5
-          ml-auto max-w-40 lg:max-w-80'
+          ml-auto max-w-60 lg:max-w-80'
           onChange={(e) => setEmail(e.target.value)}
         />
       </div>
@@ -66,7 +66,7 @@ const Login = ({ setAuthMethod, setView }) => {
         <label htmlFor="password" className='block text-sm text-ink font-medium'>Password : </label>
         <input type={showPass ? "password" : "text"} id="password" placeholder='Enter your password' className='border border-line outline-none
           text-sm flex-1 rounded-md p-1.5
-          ml-auto max-w-40 lg:max-w-80'
+          ml-auto max-w-60 lg:max-w-80'
           onChange={(e) => setPassword(e.target.value)}
         />
       </div>
