@@ -6,7 +6,7 @@ const Login = ({ setAuthMethod, setView }) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [msg, setMsg] = useState('');
-  const { setIsLoggedIn, setRole, setStudent } = useData();
+  const { setIsLoggedIn, setStudent } = useData();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -41,7 +41,6 @@ const Login = ({ setAuthMethod, setView }) => {
         localStorage.setItem('isLoggedIn', 'true');
         localStorage.setItem('user', JSON.stringify(data.student));
         setIsLoggedIn(true);
-        setRole(data?.student?.role);
         setStudent(data?.student);
         setView('home');
       } else {

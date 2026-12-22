@@ -38,7 +38,7 @@ router.post("/login", async (req, res) => {
     const token = jwt.sign(
       { id: safeStudent._id, role: safeStudent.role },
       process.env.JWT_SECRET,
-      { expiresIn: "1h" },
+      { expiresIn: "7d" },
     );
     console.log("Generated JWT token for user:", safeStudent.role);
         const isProd = (process.env.NODE_ENV === "akshaydadarya");
@@ -47,7 +47,7 @@ router.post("/login", async (req, res) => {
       httpOnly: true, // Blocks JS access (document.cookie)
       secure: true, // HTTPS only in production
       sameSite: isProd ? "none" : "lax", // "none" only if frontend & API are on different domains over HTTPS
-      maxAge: 1 * 60 * 60 * 1000,
+      maxAge: 7 * 24 * 60 * 60 * 1000,
       path: "/",
     });
     return res.json({
@@ -139,7 +139,7 @@ router.post("/register", async (req, res) => {
     const token = jwt.sign(
       { id: created._id, role: created.role },
       process.env.JWT_SECRET,
-      { expiresIn: "1h" },
+      { expiresIn: "7d" },
     );
     res.cookie("auth_token", token, {
       httpOnly: true, // Blocks JS access (document.cookie)
