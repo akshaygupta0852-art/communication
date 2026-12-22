@@ -105,6 +105,7 @@ const Syllabus = () => {
                         Save Syllabus Unit
                     </button>
                 </form>
+                {/* existing syllabus units */}
                 <div className="lg:col-span-7 py-4 max-h-155 px-2 overflow-y-auto bg-white rounded-md border border-line space-y-3">
                     <h2 className="font-display text-md lg:text-xl font-medium text-ink px-4">Existing Syllabus Units</h2>
                     {modules ? modules?.map((m) => (

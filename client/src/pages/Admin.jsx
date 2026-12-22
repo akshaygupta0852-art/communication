@@ -2,6 +2,7 @@ import React from 'react'
 import { useState } from 'react';
 import {lazy, Suspense} from 'react';
 const Syllabus = lazy(() => import('../components/admin/Syllabus'));
+const Modules = lazy(() => import('../components/admin/Modules'));
 const Admin = () => {
     const Valid_Tabs = [
         'Student',
@@ -30,6 +31,8 @@ const Admin = () => {
             </div>
             <Suspense fallback={<div>Loading...</div>}>
                 {activeTab === 'Syllabus' && <Syllabus />}
+                {activeTab === 'Student' && <div>Student Management Coming Soon...</div>}
+                {activeTab === 'PDF' && <Modules />}
             </Suspense>
         </section>
     )
