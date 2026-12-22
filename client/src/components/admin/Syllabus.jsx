@@ -15,7 +15,7 @@ const Syllabus = () => {
 
     const [onToast, setOnToast] = useState(null);
 
-    const { modules } = useData();
+    const { modules, setRefreshKey } = useData();
 
     // create syllabus unit
 
@@ -50,6 +50,7 @@ const Syllabus = () => {
                 setModCredits('');
                 setMessage('Syllabus unit created successfully!');
                 setTimeout(() => setMessage(''), 3000); // Clear message after 3 seconds
+                setRefreshKey(prev => prev + 1); // Trigger a refresh to fetch the updated modules
             } else {
                 // Do something on error, e.g., show an error message
             }

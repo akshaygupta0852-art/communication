@@ -4,7 +4,6 @@ const dataContext = createContext();
 
 export const DataProvider = ({ children }) => {
   const [isLoggedIn, setIsLoggedIn] = useState(localStorage.getItem('isLoggedIn') || false);
-  const [role, setRole] = useState(JSON.parse(localStorage.getItem('user'))?.role || null);
   const [student, setStudent] = useState(JSON.parse(localStorage.getItem('user')) || null);
   const [stats, setStats] = useState(null);
   const [leaderboard, setLeaderboard] = useState(null);
@@ -18,7 +17,7 @@ export const DataProvider = ({ children }) => {
       `${import.meta.env.VITE_API_URL}/admin/syllabus/all`,
       { credentials: 'include' }
     );
-
+    setRefreshKey(0);
     const data = await response.json();
 
     if (data.type === 'success') {
@@ -34,7 +33,7 @@ useEffect(() => {
 }, [fetchModules, refreshKey]);
 
   return (
-    <dataContext.Provider value={{ isLoggedIn, setRefreshKey, setIsLoggedIn, role, setRole, student, setStudent, stats, setStats, leaderboard, setLeaderboard, activePoll, setActivePoll, modules, setModules }}>
+    <dataContext.Provider value={{ isLoggedIn, setRefreshKey, setIsLoggedIn, student, setStudent, stats, setStats, leaderboard, setLeaderboard, activePoll, setActivePoll, modules, setModules }}>
       {children}
     </dataContext.Provider>
   );

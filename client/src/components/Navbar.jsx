@@ -11,7 +11,7 @@ const Navbar = ({ activeView, onNavigate }) => {
     { id: 'polls', label: 'Polls' },
     { id: 'leaderboard', label: 'Leaderboard' },
   ];
-  const { role, student, setIsLoggedIn } = useData();
+  const { student, setIsLoggedIn } = useData();
 
   const [mobileOpen, setMobileOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -73,7 +73,7 @@ const Navbar = ({ activeView, onNavigate }) => {
         {/* Zone 3: single Primary Account button */}
 
         <div className='flex items-center gap-3 shrink-0'>
-          {!role ? (<button type='button'
+          {!student?.role ? (<button type='button'
             className='hidden sm:inline-flex items-center py-2 justify-center px-5 text-sm font-medium text-white bg-oxford hover:bg-oxford-hover  rounded-md transition-colors whitespace-nowrap cursor-pointer shrink-0'
             onClick={() => handleNav('auth')}>
             Sign In
@@ -82,7 +82,7 @@ const Navbar = ({ activeView, onNavigate }) => {
               <button type='button' aria-expanded={menuOpen} aria-haspopup='menu'
                 onClick={() => setMenuOpen(!menuOpen)}
                 className='inline-flex items-center gap-2.5 px-3.5 py-2 text-sm font-medium bg-white border border-line hover:border-oxford/40 transition-colors rounded-md whitespace-nowrap shrink-0 cursor-pointer'>
-                {role === 'admin' ? (
+                {student?.role === 'admin' ? (
                   <>
                     <Shield className='w-4 h-4 text-oxford' aria-hidden='true' />
                     <span>Admin</span>
@@ -100,7 +100,7 @@ const Navbar = ({ activeView, onNavigate }) => {
 
               {menuOpen && (
                 <div role='menu' className='absolute right-0 mt-2 w-60 bg-white border border-line rounded-md shadow-lg py-2 z-60'>
-                  {role === 'student' && (
+                  {student?.role === 'student' && (
                     <div className='px-4 py-2.5 border-b border-line'>
                       <p className='text-sm font-semibold text-ink'>{student?.name}</p>
                       <p className='text-xs font-mono-nums mt-0.5 text-ink-muted'>{student.rollNo} · {student.credits} pts</p>
@@ -108,7 +108,7 @@ const Navbar = ({ activeView, onNavigate }) => {
                     </div>
                   )}
                   {
-                    role === 'admin' && (
+                    student?.role === 'admin' && (
                       <button type='button' role='menuitem' onClick={() => handleNav('admin')}
                         className='w-full px-4 py-2 text-left text-sm text-ink hover:bg-surface-muted flex items-center gap-2.5 cursor-pointer'>
                         <LayoutDashboard className='w-4 h-4 text-oxford' aria-hidden='true' />
@@ -186,7 +186,7 @@ const Navbar = ({ activeView, onNavigate }) => {
           >
             Timed Tests
           </button>
-          {role === 'admin' && (
+          {student?.role === 'admin' && (
             <button
               type="button"
               onClick={() => handleNav('admin')}
@@ -195,7 +195,7 @@ const Navbar = ({ activeView, onNavigate }) => {
               Admin Console
             </button>
           )}
-          {!role && (
+          {!student?.role && (
             <div className="pt-2 flex flex-col gap-2">
               <button
                 type="button"

@@ -1,7 +1,8 @@
 import Navbar from './components/Navbar'
 import { useState, useRef } from 'react';
 import { lazy, Suspense } from 'react';
-import Footer from './components/Footer'
+import Footer from './components/Footer';
+import { useData } from './context/Data.context.jsx';
 const HomeView = lazy(() => import('./components/HomeView')); // Lazy load HomeView component
 const CurriculumView = lazy(() => import('./components/CurriculumView')); // Lazy load CurriculumView component
 const Auth = lazy(()=> import('./pages/Auth')); // Lazy load Auth page
@@ -36,10 +37,11 @@ function getInitialView() {
 const App = () => {
   const [view, setView] = useState(getInitialView);
   const mainRef = useRef(null); // Ref for the main content area to enable scrolling to top on navigation
+  const { student } = useData(); // Accessing student data from context
   // handle navigation and update URL without reloading the page
 
   const handleNavigate = (newView) => {
-    if (newView === 'admin' && role !== 'admin') {
+    if (newView === 'admin' && student?.role !== 'admin') {
       alert('You do not have permission to access the admin view.');
       return;
     }
@@ -58,7 +60,7 @@ const App = () => {
             {view === 'curriculum' && <CurriculumView />}
             {view === 'library' && <div>Library View</div>}
             {view === 'practice' && <div>Practice View</div>}
-            {view === 'polls' && <Admin />}
+            {view === 'admin' && <Admin />}
             {view === 'tests' && <div>Tests View</div>}
             {view === 'leaderboard' && <div>Leaderboard View</div>}
           </main>
