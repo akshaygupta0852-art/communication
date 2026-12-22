@@ -40,18 +40,19 @@ router.post("/login", async (req, res) => {
       process.env.JWT_SECRET,
       { expiresIn: "1h" },
     );
-        const isProd = process.env.NODE_ENV === "akshaydadarya";
+    console.log("Generated JWT token for user:", safeStudent.role);
+        const isProd = (process.env.NODE_ENV === "akshaydadarya");
+
     res.cookie("auth_token", token, {
       httpOnly: true, // Blocks JS access (document.cookie)
-      secure: isProd, // HTTPS only in production
+      secure: true, // HTTPS only in production
       sameSite: isProd ? "none" : "lax", // "none" only if frontend & API are on different domains over HTTPS
-      maxAge: 7 * 24 * 60 * 60 * 1000,
+      maxAge: 1 * 60 * 60 * 1000,
       path: "/",
     });
     return res.json({
       message: "Login successful",
       student: safeStudent,
-      token,
       type: "success",
     });
   } catch (error) {
@@ -135,9 +136,14 @@ router.post("/register", async (req, res) => {
       role: "student",
     });
     const isProd = process.env.NODE_ENV === "akshaydadarya";
+    const token = jwt.sign(
+      { id: created._id, role: created.role },
+      process.env.JWT_SECRET,
+      { expiresIn: "1h" },
+    );
     res.cookie("auth_token", token, {
       httpOnly: true, // Blocks JS access (document.cookie)
-      secure: isProd, // HTTPS only in production
+      secure: true, // HTTPS only in production
       sameSite: isProd ? "none" : "lax", // "none" only if frontend & API are on different domains over HTTPS
       maxAge: 7 * 24 * 60 * 60 * 1000,
       path: "/",

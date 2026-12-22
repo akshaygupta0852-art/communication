@@ -1,7 +1,9 @@
 const router = require('express').Router();
 const syllabus = require('../models/syllabus.model');
+const validateToken = require('../middleware/validate.token');
+const adminvalidateToken = require('../middleware/adminvalidate.token');
 
-router.post('/add', async (req, res) => {
+router.post('/add', adminvalidateToken , async (req, res) => {
     try {
         const {modWeek, modTitle, modCat, modDiff, modSummary, modTopics, modCredits} = req.body;
 
