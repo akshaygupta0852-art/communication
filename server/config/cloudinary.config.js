@@ -1,36 +1,43 @@
-import {v2 as cloudinary} from 'cloudinary';
+const cloudinary = require('cloudinary').v2;
 
-export function isCloudinaryConfigured() {
-    return cloudinary.config().cloud_name && cloudinary.config().api_key && cloudinary.config().api_secret;
+cloudinary.config({
+    cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+    api_key: process.env.CLOUDINARY_API_KEY,
+    api_secret: process.env.CLOUDINARY_API_SECRET,
+    secure: true
+});
+
+function isCloudinaryConfigured() {
+    const config = cloudinary.config();
+
+    return Boolean(
+        config.cloud_name &&
+        config.api_key &&
+        config.api_secret
+    );
 }
 
-let configured = false;
-function configureCloudinary() {
-    if (!configured && isCloudinaryConfigured()) {
-        cloudinary.config({
-            cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
-            api_key: process.env.CLOUDINARY_API_KEY,
-            api_secret: process.env.CLOUDINARY_API_SECRET,
-            secure: true
-        });
-        configured = true;
-    }
-}
-
-export function uploadToCloudinary(buffer, folder, publicId) {
+function uploadToCloudinary(buffer, folder = 'modulesPdf', publicId) {
     if (!isCloudinaryConfigured()) {
-        throw new Error('Cloudinary is not configured. Please set CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, and CLOUDINARY_API_SECRET in your environment variables.');
+        throw new Error('Cloudinary is not configured.');
     }
+
     return new Promise((resolve, reject) => {
         cloudinary.uploader.upload_stream(
-            { folder, public_id: publicId },
+            {
+                resource_type: 'raw',
+                folder,
+                public_id: publicId
+            },
             (error, result) => {
-                if (error) {
-                    reject(error);
-                } else {
-                    resolve(result);
-                }
+                if (error) return reject(error);
+                resolve(result);
             }
         ).end(buffer);
     });
 }
+
+module.exports = {
+    isCloudinaryConfigured,
+    uploadToCloudinary
+};
