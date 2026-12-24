@@ -27,10 +27,24 @@ export const DataProvider = ({ children }) => {
     console.error('Error fetching modules:', error);
   }
 }, []);
+const fetchPdfs = useCallback(async () => {
+  try {
+    const response = await fetch(`${import.meta.env.VITE_API_URL}/admin/syllabus/modules/pdfs`, { credentials: 'include' });
+    setRefreshKey(0);
+    const data = await response.json();
+
+    if (data.type === 'success') {
+      setPdfs(data.pdfs);
+    }
+  } catch (error) {
+    console.error('Error fetching PDFs:', error);
+  }
+}, []);
 
 useEffect(() => {
   fetchModules();
-}, [fetchModules, refreshKey]);
+  fetchPdfs();
+}, [fetchModules, fetchPdfs, refreshKey]);
 
   return (
     <dataContext.Provider value={{ isLoggedIn, setRefreshKey, setIsLoggedIn, student, setStudent, stats, setStats, leaderboard, setLeaderboard, activePoll, setActivePoll, modules, setModules }}>

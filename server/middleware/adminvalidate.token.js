@@ -2,8 +2,7 @@ const jwt = require("jsonwebtoken");
 
 const validateToken = (req, res, next) => {
   const token = req.cookies?.auth_token;
-  console.log(req.cookies)
-  console.log("Validating token:", token ? "Token found" : "No token found");
+
   if (!token) {
     return res.status(401).json({
       message: "Access denied. No token provided.",
@@ -16,7 +15,6 @@ const validateToken = (req, res, next) => {
       algorithms: ["HS256"],
     });
     req.user = decoded;
-    console.log("Decoded user:", req.user);
     if(req.user.role !== 'admin'){
       return res.status(403).json({
         message: "Access denied. Admins only.",
