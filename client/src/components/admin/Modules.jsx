@@ -10,7 +10,7 @@ const Modules = () => {
     const [pdfTitle, setPdfTitle] = useState('');
     const [pdfFile, setPdfFile] = useState(null);
 
-    const selectedModulePdfs = selectedModule && selectedModule?.pdfIds?.length >0 ? pdfs?.filter(pdf => selectedModule?.pdfIds?.includes(pdf._id)) : [];
+    const selectedModulePdfs = selectedModule && selectedModule?.pdfIds?.length > 0 ? pdfs?.filter(pdf => selectedModule?.pdfIds?.includes(pdf._id)) : [];
 
     const handleModuleUpload = async (moduleId, pdfTitle, pdfFile) => {
         if (!moduleId || !pdfTitle || !pdfFile) {
@@ -36,10 +36,31 @@ const Modules = () => {
             console.log('PDF uploaded successfully:', data);
             setPdfTitle('');
             setPdfFile(null);
-            setRefreshKey(1); // Trigger a refresh to fetch the updated modules and PDFs
-            // Optionally, you can refresh the modules data here to reflect the new PDF
+            location.reload(); // Reload the page to reflect the changes
         } catch (error) {
             console.error('Error uploading PDF:', error);
+        }
+    };
+    const handleModuleDelete = async (moduleId, pdfId) => {
+        if (!moduleId || !pdfId) {
+            console.error('Missing required fields for PDF deletion.');
+            return;
+        }
+        try {
+            const response = await fetch(`${import.meta.env.VITE_API_URL}/admin/syllabus/modules/delete/${moduleId}/${pdfId}`, {
+                method: 'DELETE',
+                credentials: 'include',
+            });
+
+            if (!response.ok) {
+                throw new Error(`HTTP error! status: ${response.status}`);
+            }
+
+            const data = await response.json();
+            console.log('PDF deleted successfully:', data);
+            setRefreshKey(1); // Trigger a refresh to fetch the updated modules and PDFs
+        } catch (error) {
+            console.error('Error deleting PDF:', error);
         }
     };
     return (
@@ -90,7 +111,7 @@ const Modules = () => {
                                     className="w-full text-xs text-ink-muted"
                                 />
                             </div>
-                            <button type="submit" onClick={(e)=>{
+                            <button type="submit" onClick={(e) => {
                                 e.preventDefault();
                                 handleModuleUpload(selectedModule?._id, pdfTitle, pdfFile)
                             }} className="w-full py-2.5 text-sm font-medium text-white bg-oxford hover:bg-oxford-hover rounded-md cursor-pointer inline-flex items-center justify-center gap-2">
@@ -102,7 +123,7 @@ const Modules = () => {
                     {/* view existing PDFs */}
                     <div className="flex-2 py-4 px-6 bg-white rounded-md border max-h-155 overflow-y-auto border-line space-y-3">
                         <h2 className="font-display text-md lg:text-xl font-medium text-ink">Existing PDFs for Selected Unit</h2>
-                        {selectedModule &&  (
+                        {selectedModule && (
                             <div>
                                 <p className="text-sm text-ink-muted">Viewing PDFs for: <span className="font-medium">{selectedModule?.title}</span></p>
                                 {/* List of existing PDFs */}
@@ -111,7 +132,10 @@ const Modules = () => {
                                         {selectedModulePdfs.map((pdf, index) => (
                                             <li key={pdf._id} className="flex items-center justify-between p-2 border border-line rounded-md">
                                                 <span className="text-sm text-ink">{pdf.title}</span>
-                                                <a href={pdf.url} target="_blank" rel="noopener noreferrer" className="text-xs text-oxford hover:underline">View</a>
+                                                <div className="flex items-center gap-4">
+                                                    <a href={pdf.url} target="_blank" rel="noopener noreferrer" className="text-xs text-oxford hover:underline">View</a>
+                                                    <button type="button" onClick={() => handleModuleDelete(selectedModule._id, pdf._id)} className="text-xs cursor-pointer text-crimson hover:underline">Delete</button>
+                                                </div>
                                             </li>
                                         ))}
                                     </ul>
@@ -119,7 +143,7 @@ const Modules = () => {
                                     <p className="text-sm text-ink-muted">No existing PDFs found.</p>
                                 )}
                             </div>
-                        ) }
+                        )}
                     </div>
                 </div>
             </div>

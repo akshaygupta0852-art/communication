@@ -37,8 +37,19 @@ function uploadToCloudinary(buffer, folder = 'modulesPdf', publicId) {
         ).end(buffer);
     });
 }
+async function deleteFromCloudinary(publicId) {
+    if (!isCloudinaryConfigured()) {
+        throw new Error('Cloudinary is not configured.');
+    }
 
+    return await cloudinary.uploader.destroy(publicId, {
+        resource_type: 'raw',
+        type: 'upload',
+        invalidate: true
+    });
+}
 module.exports = {
     isCloudinaryConfigured,
-    uploadToCloudinary
+    uploadToCloudinary,
+    deleteFromCloudinary
 };
