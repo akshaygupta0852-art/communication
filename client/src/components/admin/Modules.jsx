@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useData } from '../../context/Data.context';
 import { Upload } from 'lucide-react';
+import { useToast } from '../../context/Toast.context';
 
 
 
@@ -9,9 +10,10 @@ const Modules = () => {
     const [selectedModule, setSelectedModule] = useState(modules && modules.length > 0 ? modules[0] : null);
     const [pdfTitle, setPdfTitle] = useState('');
     const [pdfFile, setPdfFile] = useState(null);
-
+    const { showToast } = useToast();
     const selectedModulePdfs = selectedModule && selectedModule?.pdfIds?.length > 0 ? pdfs?.filter(pdf => selectedModule?.pdfIds?.includes(pdf._id)) : [];
-
+    
+    // upload pdf to module
     const handleModuleUpload = async (moduleId, pdfTitle, pdfFile) => {
         if (!moduleId || !pdfTitle || !pdfFile) {
             console.error('Missing required fields for PDF upload.');
@@ -29,6 +31,7 @@ const Modules = () => {
             });
 
             if (!response.ok) {
+                showToast('error', `Failed to upload PDF. Status: ${response.status}`);
                 throw new Error(`HTTP error! status: ${response.status}`);
             }
 
@@ -36,11 +39,15 @@ const Modules = () => {
             console.log('PDF uploaded successfully:', data);
             setPdfTitle('');
             setPdfFile(null);
-            location.reload(); // Reload the page to reflect the changes
+            setRefreshKey(prev => prev + 1); // Trigger a refresh to fetch the updated modules and PDFs
+
+            showToast(data.type, data.message || 'PDF uploaded successfully!');
         } catch (error) {
             console.error('Error uploading PDF:', error);
+            showToast('error', error || 'An error occurred while uploading the PDF.');
         }
     };
+    // delete pdf from module
     const handleModuleDelete = async (moduleId, pdfId) => {
         if (!moduleId || !pdfId) {
             console.error('Missing required fields for PDF deletion.');
@@ -53,16 +60,20 @@ const Modules = () => {
             });
 
             if (!response.ok) {
+                showToast('error', `Failed to delete PDF. Status: ${response.status}`);
                 throw new Error(`HTTP error! status: ${response.status}`);
             }
 
             const data = await response.json();
             console.log('PDF deleted successfully:', data);
-            setRefreshKey(1); // Trigger a refresh to fetch the updated modules and PDFs
+            showToast(data.type, data.message || 'PDF deleted successfully!');
+            setRefreshKey(prev => prev + 1); // Trigger a refresh to fetch the updated modules and PDFs
         } catch (error) {
             console.error('Error deleting PDF:', error);
+            showToast('error', error || 'An error occurred while deleting the PDF.');
         }
     };
+
     return (
         <div className='flex flex-col gap-4'>
             <h2 className='text-xl font-semibold'>PDF Management</h2>

@@ -1,7 +1,6 @@
-import React from 'react'
 import { useState } from 'react';
 import { useData } from '../../context/Data.context';
-import Popup from './Popup';
+import { useToast } from '../../context/Toast.context';
 
 const Syllabus = () => {
     const [modWeek, setModWeek] = useState('8');
@@ -12,9 +11,7 @@ const Syllabus = () => {
     const [modTopics, setModTopics] = useState('');
     const [modCredits, setModCredits] = useState('');
     const [message, setMessage] = useState('');
-
-    const [onToast, setOnToast] = useState(null);
-
+    const { showToast } = useToast();
     const { modules, setRefreshKey } = useData();
 
     // create syllabus unit
@@ -51,11 +48,13 @@ const Syllabus = () => {
                 setMessage('Syllabus unit created successfully!');
                 setTimeout(() => setMessage(''), 3000); // Clear message after 3 seconds
                 setRefreshKey(prev => prev + 1); // Trigger a refresh to fetch the updated modules
+                showToast(data.type, data.message || 'Syllabus unit created successfully!');
             } else {
-                // Do something on error, e.g., show an error message
+                showToast(data.type, data.message || 'Failed to create syllabus unit.');
             }
         } catch (error) {
             console.error('Error creating module:', error);
+            showToast('error', error || 'An error occurred while creating the syllabus unit.');
         }
     };
     const handleDeleteModule = async (moduleId) => {
@@ -69,11 +68,13 @@ const Syllabus = () => {
                 setMessage('Syllabus unit deleted successfully!');
                 setTimeout(() => setMessage(''), 3000); // Clear message after 3 seconds
                 setRefreshKey(prev => prev + 1); // Trigger a refresh to fetch the updated modules
+                showToast(data.type, data.message || 'Syllabus unit deleted successfully!');
             } else {
-                // Do something on error, e.g., show an error message
+                showToast(data.type, data.message || 'Failed to delete syllabus unit.');
             }
         } catch (error) {
             console.error('Error deleting module:', error);
+            showToast('error', error || 'An error occurred while deleting the syllabus unit.');
         }
     };
 
@@ -140,12 +141,12 @@ const Syllabus = () => {
                                 >
                                     Delete
                                 </button>
-                                <button
+                                {/* <button
                                     type="button"
                                     className="px-2.5 py-1 text-xs text-oxford border border-oxford/25 rounded hover:bg-oxford/8 cursor-pointer"
                                 >
                                     Edit
-                                </button>
+                                </button> */}
                             </div>
                         </div>
                     )) : <div className="text-sm text-crimson px-4">No syllabus units found.</div>}

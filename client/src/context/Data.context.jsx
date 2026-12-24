@@ -1,4 +1,5 @@
 import { useState, useEffect, useContext, createContext, useCallback } from 'react'
+import { useToast } from './Toast.context';
 
 const dataContext = createContext();
 
@@ -11,6 +12,7 @@ export const DataProvider = ({ children }) => {
   const [modules, setModules] = useState(null);
   const [pdfs, setPdfs] = useState(null);
   const [refreshKey, setRefreshKey] = useState(0);
+  const { showToast } = useToast();
 
  const fetchModules = useCallback(async () => {
   try {
@@ -24,8 +26,12 @@ export const DataProvider = ({ children }) => {
     if (data.type === 'success') {
       setModules(data.modules);
     }
+    if (data.type === 'error') {
+      showToast(data.type, data.message || 'Failed to fetch modules.');
+    }
   } catch (error) {
     console.error('Error fetching modules:', error);
+    showToast('error', error || 'An error occurred while fetching modules.');
   }
 }, []);
 const fetchPdfs = useCallback(async () => {
@@ -37,8 +43,12 @@ const fetchPdfs = useCallback(async () => {
     if (data.type === 'success') {
       setPdfs(data.pdfs);
     }
+    if (data.type === 'error') {
+      showToast(data.type, data.message || 'Failed to fetch PDFs.');
+    }
   } catch (error) {
     console.error('Error fetching PDFs:', error);
+    showToast('error', error || 'An error occurred while fetching PDFs.');
   }
 }, []);
 
