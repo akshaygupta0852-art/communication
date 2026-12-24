@@ -2,6 +2,8 @@ const router = require('express').Router();
 const syllabus = require('../models/syllabus.model');
 const validateToken = require('../middleware/validate.token');
 const adminvalidateToken = require('../middleware/adminvalidate.token');
+const PdfResources = require('../models/pdfResources.model');
+const deleteFromCloudinary = require('../config/cloudinary.config').deleteFromCloudinary;
 
 router.post('/add', adminvalidateToken , async (req, res) => {
     try {
@@ -38,6 +40,28 @@ router.get('/all', async (req, res) => {
     } catch (error) {
         console.error('Error retrieving syllabus units:', error);
         res.status(400).json({ message: error.message, type : "error" });
+    }
+});
+router.delete('/delete/:id', adminvalidateToken, async (req, res) => {
+    try {
+        const moduleId = req.params.id;
+        const {pdfIds} = await syllabus.findById(moduleId);
+        pdfIds.forEach(async (pdfId) => {
+            const pdf = await PdfResources.findById(pdfId);
+            if (pdf) {
+                await deleteFromCloudinary(pdf.fileName);
+                await PdfResources.findByIdAndDelete(pdfId);
+            }
+        });
+        await syllabus.findByIdAndDelete(moduleId);
+        res.status(200).json({
+            message: 'Module deleted successfully.',
+            type: 'success',
+            module: "eletedModule"
+        });
+    } catch (error) {
+        console.error('Error deleting module:', error);
+        res.status(400).json({ message: error.message, type: 'error' });
     }
 });
 

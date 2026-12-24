@@ -58,6 +58,24 @@ const Syllabus = () => {
             console.error('Error creating module:', error);
         }
     };
+    const handleDeleteModule = async (moduleId) => {
+        try {
+            const response = await fetch(`${import.meta.env.VITE_API_URL}/admin/syllabus/delete/${moduleId}`, {
+                method: 'DELETE',
+                credentials: 'include', // Include cookies for authentication
+            });
+            const data = await response.json();
+            if (data.type === 'success') {
+                setMessage('Syllabus unit deleted successfully!');
+                setTimeout(() => setMessage(''), 3000); // Clear message after 3 seconds
+                setRefreshKey(prev => prev + 1); // Trigger a refresh to fetch the updated modules
+            } else {
+                // Do something on error, e.g., show an error message
+            }
+        } catch (error) {
+            console.error('Error deleting module:', error);
+        }
+    };
 
     return (
         <div className="max-w-5xl px-5 sm:px-8 space-y-4 flex flex-col gap-2">
@@ -117,7 +135,7 @@ const Syllabus = () => {
                             <div className="flex gap-2 flex-col">
                                 <button
                                     type="button"
-                                    
+                                    onClick={() => handleDeleteModule(m?._id)}
                                     className="px-2.5 py-1 text-xs text-crimson border border-crimson/25 rounded hover:bg-crimson/8 cursor-pointer"
                                 >
                                     Delete
