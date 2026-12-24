@@ -27,7 +27,8 @@ function uploadToCloudinary(buffer, folder = 'modulesPdf', publicId) {
             {
                 resource_type: 'raw',
                 folder,
-                public_id: publicId
+                public_id: publicId,
+                overwrite: false,
             },
             (error, result) => {
                 if (error) return reject(error);

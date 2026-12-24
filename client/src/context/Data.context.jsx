@@ -9,6 +9,7 @@ export const DataProvider = ({ children }) => {
   const [leaderboard, setLeaderboard] = useState(null);
   const [activePoll, setActivePoll] = useState(null);
   const [modules, setModules] = useState(null);
+  const [pdfs, setPdfs] = useState(null);
   const [refreshKey, setRefreshKey] = useState(0);
 
  const fetchModules = useCallback(async () => {
@@ -47,7 +48,7 @@ useEffect(() => {
 }, [fetchModules, fetchPdfs, refreshKey]);
 
   return (
-    <dataContext.Provider value={{ isLoggedIn, setRefreshKey, setIsLoggedIn, student, setStudent, stats, setStats, leaderboard, setLeaderboard, activePoll, setActivePoll, modules, setModules }}>
+    <dataContext.Provider value={{ isLoggedIn, pdfs, setPdfs, setRefreshKey, setIsLoggedIn, student, setStudent, stats, setStats, leaderboard, setLeaderboard, activePoll, setActivePoll, modules, setModules }}>
       {children}
     </dataContext.Provider>
   );

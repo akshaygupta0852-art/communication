@@ -20,14 +20,22 @@ router.post(
         return res.status(400).json({ message: "No PDF file uploaded" });
       }
       const pdf = req.file;
+      console.log("Multer PDF:", {
+    originalname: req.file.originalname,
+    mimetype: req.file.mimetype,
+    size: req.file.size,
+    signature: req.file.buffer
+        .subarray(0, 5)
+        .toString()
+});
       const uploadResult = await uploadToCloudinary(
         pdf.buffer,
         "modulesPdf",
-        `${moduleId}_${Date.now()}`,
+        `${moduleId}_${Date.now()}.pdf`,
       );
       const createdPdf = await PdfResources.create({
         title: req.body.title,
-        fileName: uploadResult.display_name,
+        fileName: uploadResult.public_id,
         url: uploadResult.secure_url,
       });
       await createdPdf.save();

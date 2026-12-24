@@ -5,10 +5,12 @@ import { Upload } from 'lucide-react';
 
 
 const Modules = () => {
-    const { modules, pdfs } = useData();
+    const { modules, pdfs, setRefreshKey } = useData();
     const [selectedModule, setSelectedModule] = useState(modules && modules.length > 0 ? modules[0] : null);
     const [pdfTitle, setPdfTitle] = useState('');
     const [pdfFile, setPdfFile] = useState(null);
+
+    const selectedModulePdfs = selectedModule && selectedModule?.pdfIds?.length >0 ? pdfs?.filter(pdf => selectedModule?.pdfIds?.includes(pdf._id)) : [];
 
     const handleModuleUpload = async (moduleId, pdfTitle, pdfFile) => {
         if (!moduleId || !pdfTitle || !pdfFile) {
@@ -34,6 +36,7 @@ const Modules = () => {
             console.log('PDF uploaded successfully:', data);
             setPdfTitle('');
             setPdfFile(null);
+            setRefreshKey(1); // Trigger a refresh to fetch the updated modules and PDFs
             // Optionally, you can refresh the modules data here to reflect the new PDF
         } catch (error) {
             console.error('Error uploading PDF:', error);
@@ -99,14 +102,14 @@ const Modules = () => {
                     {/* view existing PDFs */}
                     <div className="flex-2 py-4 px-6 bg-white rounded-md border max-h-155 overflow-y-auto border-line space-y-3">
                         <h2 className="font-display text-md lg:text-xl font-medium text-ink">Existing PDFs for Selected Unit</h2>
-                        {selectedModule ? (
+                        {selectedModule &&  (
                             <div>
                                 <p className="text-sm text-ink-muted">Viewing PDFs for: <span className="font-medium">{selectedModule?.title}</span></p>
                                 {/* List of existing PDFs */}
-                                {selectedModule?.pdfIds && selectedModule?.pdfIds?.length > 0 ? (
+                                {selectedModulePdfs && selectedModulePdfs.length > 0 ? (
                                     <ul className="mt-2 space-y-2">
-                                        {selectedModule?.pdfIds?.map((pdf, index) => (
-                                            <li key={index} className="flex items-center justify-between p-2 border border-line rounded-md">
+                                        {selectedModulePdfs.map((pdf, index) => (
+                                            <li key={pdf._id} className="flex items-center justify-between p-2 border border-line rounded-md">
                                                 <span className="text-sm text-ink">{pdf.title}</span>
                                                 <a href={pdf.url} target="_blank" rel="noopener noreferrer" className="text-xs text-oxford hover:underline">View</a>
                                             </li>
@@ -116,9 +119,7 @@ const Modules = () => {
                                     <p className="text-sm text-ink-muted">No existing PDFs found.</p>
                                 )}
                             </div>
-                        ) : (
-                            <p className="text-sm text-ink-muted">No module selected.</p>
-                        )}
+                        ) }
                     </div>
                 </div>
             </div>
