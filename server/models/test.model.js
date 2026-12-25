@@ -9,8 +9,7 @@ const testSchema = new mongoose.Schema(
     },
 
     TestOf: {
-      type: mongoose.Schema.Types.ObjectId,
-      ref: "syllabus",
+      type:String,
       required: true,
     },
 

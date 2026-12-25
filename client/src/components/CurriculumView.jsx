@@ -1,12 +1,41 @@
 import { Check, ChevronDown, ChevronUp, Download } from 'lucide-react';
 import { useState } from 'react';
 import { useData } from '../context/Data.context';
+import { useToast } from '../context/Toast.context';
+import TesView from './TesView';
 
-const CurriculumView = () => {
-    const { modules, pdfs, student } = useData();
+const CurriculumView = ({onNavigate}) => {
+    const { modules, pdfs, student, setTest } = useData();
     const [expandedModule, setExpandedModule] = useState(null);
     const [busyId, setBusyId] = useState(null);
     const completedCount = 0; // Replace with actual completed count logic
+    const {showToast} = useToast();
+
+    const handleComplete = async (mod) => {
+        try{
+            const response = await fetch(`${import.meta.env.VITE_API_URL}/test/students/complete-module/?moduleId=${mod._id}`, {
+                method: 'GET',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                credentials: 'include',
+            });
+            const data = await response.json();
+            if (!response.ok) {
+                showToast(data.type, data?.message);
+                return;
+            }
+            if (response.ok) {
+                console.log('Test data:', data);
+                setTest(data?.test);
+                onNavigate('tests');
+            }
+        }
+        catch (error) {
+            showToast('error', 'Error marking module as complete. Please try again.');
+        }
+    }
+
     return (
         <section className="max-w-5xl mx-auto px-5 sm:px-8 py-6 space-y-12">
             <header className='flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-line

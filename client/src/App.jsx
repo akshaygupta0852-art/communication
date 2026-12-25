@@ -7,6 +7,7 @@ const HomeView = lazy(() => import('./components/HomeView')); // Lazy load HomeV
 const CurriculumView = lazy(() => import('./components/CurriculumView')); // Lazy load CurriculumView component
 const Auth = lazy(()=> import('./pages/Auth')); // Lazy load Auth page
 const Admin = lazy(() => import('./pages/Admin')); // Lazy load Admin page
+const TesView = lazy(() => import('./components/TesView')); // Lazy load TesView component
 
 const Valid_Views = [
   'home',
@@ -57,11 +58,12 @@ const App = () => {
         <><Navbar activeView={view} onNavigate={handleNavigate} />
           <main ref={mainRef} className="flex-1">
             {view === 'home' && (<HomeView onNavigate={handleNavigate} />)}
-            {view === 'curriculum' && <CurriculumView />}
+            {view === 'curriculum' && <CurriculumView  onNavigate={handleNavigate} />}
             {view === 'library' && <div>Library View</div>}
             {view === 'practice' && <div>Practice View</div>}
+            {view === 'polls' && <div>Polls View</div>}
             {view === 'admin' && <Admin />}
-            {view === 'tests' && <div>Tests View</div>}
+            {view === 'tests' && <TesView onNavigate={handleNavigate} />}
             {view === 'leaderboard' && <div>Leaderboard View</div>}
           </main>
           <Footer onNavigate={handleNavigate} />
