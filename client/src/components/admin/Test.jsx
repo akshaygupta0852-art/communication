@@ -7,7 +7,7 @@ const Test = () => {
     const { modules, setRefreshKey } = useData();
     const [selectedModule, setSelectedModule] = useState(modules && modules.length > 0 ? modules[0] : null);
     const [testName, setTestName] = useState('');
-    const [passingCredits, setPassingCredits] = useState(0);
+    const [passingCredits, setPassingCredits] = useState('');
     const [numberOfQuestions, setNumberOfQuestions] = useState(0);
     const { showToast } = useToast();
     const questionContainer = useRef(null);
@@ -29,7 +29,7 @@ const Test = () => {
                             questionText: "",
                             options: ["", "", "", ""],
                             correctAnswer: "",
-                            credits: 1
+                            credits: ''
                         })
                     )
                 ];
@@ -148,10 +148,30 @@ const Test = () => {
             passingCredits: Number(passingCredits),
             questions
         };
-
-        console.log(payload);
-
-        // Send payload to your Express backend using fetch.
+        try {
+            const response = await fetch(`${import.meta.env.VITE_API_URL}/test/admin/add`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(payload),
+                credentials: 'include'
+            });
+            const result = await response.json();
+            if (!response.ok) {
+                showToast('error', result.message || 'Failed to create test');
+                throw new Error(result.message || 'Failed to create test');
+            }
+            showToast('success', 'Test created successfully!');
+            e.target.reset();
+            setTestName('');
+            setPassingCredits('');
+            setNumberOfQuestions(0);
+            setQuestions([]);
+            setRefreshKey(prev => prev + 1);
+        } catch (error) {
+            showToast('error', error.message);
+        }
     };
 
     return (
