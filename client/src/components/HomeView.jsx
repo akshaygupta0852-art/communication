@@ -74,6 +74,7 @@ const HomeView = ({ stats, topLeaders, activePoll , onNavigate }) => {
                         <div className="relative h-full min-h-[300px] lg:min-h-[430px] rounded-lg overflow-hidden bg-[#EBE6DF] border border-line">
                             <img
                                 src={HERO_IMG}
+                                loading='lazy'
                                 alt="College students participating in a Communication Club English seminar around an oak library table"
                                 referrerPolicy="no-referrer"
                                 className="w-full h-full object-cover"
@@ -160,6 +161,7 @@ const HomeView = ({ stats, topLeaders, activePoll , onNavigate }) => {
                         <div className="aspect-[4/3] bg-[#EBE6DF] overflow-hidden">
                             <img
                                 src={LIBRARY_IMG}
+                                loading='lazy'
                                 alt="Printed English grammar workbooks and fountain pen on a pale study desk"
                                 referrerPolicy="no-referrer"
                                 className="w-full h-full object-cover hover:scale-[1.02] transition-transform duration-500"
@@ -194,6 +196,7 @@ const HomeView = ({ stats, topLeaders, activePoll , onNavigate }) => {
                         <div className="aspect-[4/3] bg-[#EBE6DF] overflow-hidden">
                             <img
                                 src={SPEAKING_IMG}
+                                loading='lazy'
                                 alt="Student practicing articulate public speaking at a wooden university lectern"
                                 referrerPolicy="no-referrer"
                                 className="w-full h-full object-cover hover:scale-[1.02] transition-transform duration-500"

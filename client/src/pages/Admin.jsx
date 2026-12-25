@@ -1,15 +1,17 @@
 import React from 'react'
 import { useState } from 'react';
 import {lazy, Suspense} from 'react';
+import Test from '../components/admin/Test';
 const Syllabus = lazy(() => import('../components/admin/Syllabus'));
 const Modules = lazy(() => import('../components/admin/Modules'));
 const Admin = () => {
     const Valid_Tabs = [
         'Student',
         'Syllabus',
-        'PDF'
+        'PDF',
+        'Test'
     ];
-    const [activeTab, setActiveTab] = useState('Syllabus');
+    const [activeTab, setActiveTab] = useState('Test');
     return (
         <section className="max-w-5xl mx-auto px-5 sm:px-8 py-6 space-y-12">
             <header className='flex flex-col justify-between gap-3 border-b border-line
@@ -33,6 +35,7 @@ const Admin = () => {
                 {activeTab === 'Syllabus' && <Syllabus />}
                 {activeTab === 'Student' && <div>Student Management Coming Soon...</div>}
                 {activeTab === 'PDF' && <Modules />}
+                {activeTab === 'Test' && <Test />}
             </Suspense>
         </section>
     )
