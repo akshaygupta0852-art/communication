@@ -2,11 +2,12 @@ const router = require("express").Router();
 const tests = require('../models/test.model');
 const adminValidate = require('../middleware/adminvalidate.token');
 const studentValidate = require('../middleware/validate.token');
+const syllabus = require('../models/syllabus.model');
+const students = require('../models/student.model');
 
 router.post('/admin/add', adminValidate, async (req, res)=>{
     try{
         const {name, TestOf, passingCredits, questions} = req.body;
-        console.log({name, TestOf, passingCredits, questions});
         questions = questions.map(q => ({
             questionText: q.question,
             options: q.options.filter(opt => opt.trim() !== ''),
@@ -27,14 +28,42 @@ router.post('/admin/add', adminValidate, async (req, res)=>{
 router.get('/students/complete-module', studentValidate, async (req, res)=>{
     try{
         const data = req.query.moduleId;
-        console.log('Module ID:', data);
         const test = await tests.findOne({TestOf: data});
-        console.log('Test found:', test);
         if (!test) {
             return res.status(404).json({message : "Test not found!", type: 'error'});
         }
         return res.status(200).json({message : "Test found!", type: 'success', test});
     }catch(err){
+        return res.status(500).json({message : "Internal Server Error!", type: 'error'});
+    }
+});
+
+router.post('/students/submit-test', studentValidate, async (req, res)=>{
+    try{
+        const data = req.body;
+        console.log(data);
+        const testOf = await syllabus.findOne({_id: data.TestOf});
+        if (!testOf) {
+            return res.status(404).json({message : "Module not found!", type: 'error'});
+        }
+        const student = await students.findOne({_id: data.userId});
+        console.log(student);
+        if (!student) {
+            return res.status(404).json({message : "Please login to submit the test!", type: 'error'});
+        }
+        student.completedModuleIds
+.push(data.TestOf);
+        await student.save();
+        const test = await tests.findOne({_id: data.testId});
+        if (!test) {
+            return res.status(404).json({message : "Test not found!", type: 'error'});
+        }
+        if (!data) {
+            return res.status(404).json({message : "Test not found!", type: 'error'});
+        }
+        return res.status(200).json({message : "Mark as completed!", type: 'success'});
+    }catch(err){
+        console.error(err);
         return res.status(500).json({message : "Internal Server Error!", type: 'error'});
     }
 });

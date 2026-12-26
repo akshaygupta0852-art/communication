@@ -14,7 +14,6 @@ const validateToken = (req, res, next) => {
       algorithms: ["HS256"],
     });
     req.user = decoded;
-    console.log("Token validated successfully for user:", decoded);
     return next();
   } catch (error) {
     const isExpired = error.name === "TokenExpiredError";

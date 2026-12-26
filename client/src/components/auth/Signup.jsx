@@ -88,33 +88,33 @@ const Signup = ({ setAuthMethod, setView }) => {
         },
     ]
     return (
-        <form onSubmit={handleSubmit} className='flex w-full flex-col gap-4'>
+        <form onSubmit={handleSubmit} className='flex w-full flex-col gap-2'>
             <div className='flex gap-3 items-center w-full'>
-                <label htmlFor="username" className='block text-sm text-ink font-medium'>Username : </label>
+                <label htmlFor="username" className='block text-xs text-ink font-medium'>Username : </label>
                 <input type="text" id="username" placeholder='E.g. Akshay Dadarya' className='border border-line outline-none
-                    text-sm flex-1 rounded-md p-1.5 ml-auto max-w-55 lg:max-w-80'
+                    text-sm flex-1 rounded-md p-1 ml-auto max-w-45 lg:max-w-60'
                     onChange={(e) => setUsername(e.target.value)} />
             </div>
             <div className='flex gap-3 items-center w-full'>
-                <label htmlFor="rollNumber" className='block text-sm text-ink font-medium'>Roll Number : </label>
+                <label htmlFor="rollNumber" className='block text-xs text-ink font-medium'>Roll Number : </label>
                 <input type="text" id="rollNumber" placeholder='E.g. 0612CS261XXX' className='border border-line outline-none
-                    text-sm flex-1 rounded-md p-1.5
-                    ml-auto max-w-55 lg:max-w-80'
+                    text-sm flex-1 rounded-md p-1
+                    ml-auto max-w-45 lg:max-w-60'
                     minLength="12" maxLength="12"
                     onChange={(e) => setRollNumber(e.target.value)} />
             </div>
             <div className='flex gap-3 items-center w-full'>
-                <label htmlFor="email" className='block text-sm text-ink font-medium'>Email : </label>
+                <label htmlFor="email" className='block text-xs text-ink font-medium'>Email : </label>
                 <input type="email" id="email" placeholder='E.g. 123@gmail.com' className='border border-line outline-none
-                    text-sm flex-1 rounded-md p-1.5
-                    ml-auto max-w-55 lg:max-w-80'
+                    text-sm flex-1 rounded-md p-1
+                    ml-auto max-w-45 lg:max-w-60'
                     onChange={(e) => setEmail(e.target.value)} />
             </div>
             <div className='flex gap-3 items-center w-full'>
-                <label htmlFor='branch' className='block text-sm text-ink font-medium'>Branch : </label>
+                <label htmlFor='branch' className='block text-xs text-ink font-medium'>Branch : </label>
                 <select name="branch" id="branch" className='border border-line outline-none
-                    text-sm flex-1 rounded-md p-1.5
-                    ml-auto max-w-55 lg:max-w-80'
+                    text-sm flex-1 rounded-md p-1
+                    ml-auto max-w-45 lg:max-w-60'
                     onChange={(e) => setBranch(e.target.value)}>
                     {branches.map((branch) => (
                         <option key={branch.value} value={branch.value}>
@@ -124,14 +124,14 @@ const Signup = ({ setAuthMethod, setView }) => {
                 </select>
             </div>
             <div className='flex gap-3 items-center w-full'>
-                <label htmlFor="password" className='block text-sm text-ink font-medium'>Password : </label>
+                <label htmlFor="password" className='block text-xs text-ink font-medium'>Password : </label>
                 <input minLength="8" type={!showPass ? "text" : "password"} id="password" placeholder='Enter your password' className='border border-line outline-none
-                    text-sm flex-1 rounded-md p-1.5
-                    ml-auto max-w-55 lg:max-w-80' onChange={(e) => setPassword(e.target.value)} />
+                    text-sm flex-1 rounded-md p-1
+                    ml-auto max-w-45 lg:max-w-60' onChange={(e) => setPassword(e.target.value)} />
             </div>
             <div className='flex gap-3 items-center w-full'>
                 <input type="checkbox" id="showPass" className='cursor-pointer' onChange={() => setShowPass(!showPass)} />
-                <label htmlFor="showPass" className='cursor-pointer text-sm text-ink font-medium'>Show Password</label>
+                <label htmlFor="showPass" className='cursor-pointer text-xs text-ink font-medium'>Show Password</label>
             </div>
             <div className='flex gap-3 h-3 items-center w-full'>
                 <small className='text-xs text-crimson'>{msg}</small>

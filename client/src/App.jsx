@@ -12,9 +12,6 @@ const TesView = lazy(() => import('./components/TesView')); // Lazy load TesView
 const Valid_Views = [
   'home',
   'curriculum',
-  'library',
-  'practice',
-  'polls',
   'tests',
   'leaderboard',
   'admin',
@@ -59,9 +56,6 @@ const App = () => {
           <main ref={mainRef} className="flex-1">
             {view === 'home' && (<HomeView onNavigate={handleNavigate} />)}
             {view === 'curriculum' && <CurriculumView  onNavigate={handleNavigate} />}
-            {view === 'library' && <div>Library View</div>}
-            {view === 'practice' && <div>Practice View</div>}
-            {view === 'polls' && <div>Polls View</div>}
             {view === 'admin' && <Admin />}
             {view === 'tests' && <TesView onNavigate={handleNavigate} />}
             {view === 'leaderboard' && <div>Leaderboard View</div>}

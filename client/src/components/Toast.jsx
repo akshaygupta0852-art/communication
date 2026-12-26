@@ -45,7 +45,7 @@ function Toast({ toast, onRemove }) {
 
   return (
     <div
-      className={`flex items-center gap-3 min-w-[280px] max-w-sm p-4
+      className={`flex sticky z-[9999] top-5 right-5 items-center gap-3 min-w-[280px] max-w-sm p-4
       bg-white dark:bg-zinc-900 border ${style.border}
       rounded-xl shadow-lg animate-in slide-in-from-right-5`}
     >

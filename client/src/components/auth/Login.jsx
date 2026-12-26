@@ -52,7 +52,7 @@ const Login = ({ setAuthMethod, setView }) => {
   };
 
   return (
-    <form onSubmit={handleSubmit} className='flex w-full flex-col gap-4'>
+    <form onSubmit={handleSubmit} className='flex w-full flex-col gap-3'>
       <div className='flex gap-3 items-center w-full'>
         <label htmlFor="email" className='block text-sm text-ink font-medium'>Email : </label>
         <input type="email" id="email" placeholder='E.g. john.doe@example.com' className='border border-line outline-none

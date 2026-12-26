@@ -6,9 +6,6 @@ const Navbar = ({ activeView, onNavigate }) => {
   // navigation items for the navbar, excluding 'home' and 'admin' views
   const Nav_Items = [
     { id: 'curriculum', label: 'Curriculum' },
-    { id: 'library', label: 'Library' },
-    { id: 'practice', label: 'Practice' },
-    { id: 'polls', label: 'Polls' },
     { id: 'leaderboard', label: 'Leaderboard' },
   ];
   const { student, setIsLoggedIn } = useData();

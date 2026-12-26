@@ -8,9 +8,9 @@ const CurriculumView = ({onNavigate}) => {
     const { modules, pdfs, student, setTest } = useData();
     const [expandedModule, setExpandedModule] = useState(null);
     const [busyId, setBusyId] = useState(null);
-    const completedCount = 0; // Replace with actual completed count logic
+    const completedModules = student?.completedModuleIds || [];
+    const completedCount = completedModules.length;
     const {showToast} = useToast();
-
     const handleComplete = async (mod) => {
         try{
             const response = await fetch(`${import.meta.env.VITE_API_URL}/test/students/complete-module/?moduleId=${mod._id}`, {
@@ -37,15 +37,15 @@ const CurriculumView = ({onNavigate}) => {
     }
 
     return (
-        <section className="max-w-5xl mx-auto px-5 sm:px-8 py-6 space-y-12">
+        <section className="min-w-screen lg:max-w-5xl lg:min-w-5xl mx-auto px-5 sm:px-8 py-3 space-y-8">
             <header className='flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-line
             pb-8'>
                 <div className="space-y-2 max-w-2xl">
                     <p className="text-sm text-ink-muted">Curriculum · First Year Department</p>
-                    <h1 className="font-display text-3xl font-medium text-ink">
+                    <h1 className="font-display text-2xl font-medium text-ink">
                         Club Syllabus &amp; Learning Path
                     </h1>
-                    <p className="text-base text-ink-muted leading-relaxed">
+                    <p className="text-sm text-ink-muted leading-relaxed">
                         Grammar and communication sequence progressing from foundational articles
                         to confident active and passive voice mastery.
                     </p>
@@ -72,7 +72,7 @@ const CurriculumView = ({onNavigate}) => {
                 ) : (
                     modules?.map((mod) => {
                         const isOpen = expandedModule === mod?._id;
-                        const isDone = student?.completedModules?.includes(mod?._id);
+                        const isDone = student?.completedModuleIds?.includes(mod?._id);
                         const linkedPdf = pdfs?.filter((pdf) => pdf.fileName?.includes(mod._id));
                         return (
                             <article key={mod?._id} className="border border-line bg-white rounded-lg overflow-hidden">
@@ -92,7 +92,7 @@ const CurriculumView = ({onNavigate}) => {
                                                 </>
                                             )}
                                         </p>
-                                        <h2 className="font-display text-xl sm:text-2xl font-medium text-ink">
+                                        <h2 className="font-display text-lg sm:text-xl font-medium text-ink">
                                             {mod?.title}
                                         </h2>
                                     </div>
