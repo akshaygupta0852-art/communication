@@ -54,24 +54,24 @@ const Login = ({ setAuthMethod, setView }) => {
   return (
     <form onSubmit={handleSubmit} className='flex w-full flex-col gap-3'>
       <div className='flex gap-3 items-center w-full'>
-        <label htmlFor="email" className='block text-sm text-ink font-medium'>Email : </label>
+        <label htmlFor="email" className='block text-xs text-ink font-medium'>Email : </label>
         <input type="email" id="email" placeholder='E.g. john.doe@example.com' className='border border-line outline-none
-          text-sm flex-1 rounded-md p-1.5
-          ml-auto max-w-60 lg:max-w-80'
+          text-xs flex-1 rounded-md p-1.5
+          ml-auto max-w-54 lg:max-w-63'
           onChange={(e) => setEmail(e.target.value)}
         />
       </div>
       <div className='flex gap-3 items-center w-full'>
-        <label htmlFor="password" className='block text-sm text-ink font-medium'>Password : </label>
+        <label htmlFor="password" className='block text-xs text-ink font-medium'>Password : </label>
         <input type={showPass ? "password" : "text"} id="password" placeholder='Enter your password' className='border border-line outline-none
-          text-sm flex-1 rounded-md p-1.5
-          ml-auto max-w-60 lg:max-w-80'
+          text-xs flex-1 rounded-md p-1.5
+          ml-auto max-w-54 lg:max-w-63'
           onChange={(e) => setPassword(e.target.value)}
         />
       </div>
       <div className='flex gap-3 items-center w-full'>
         <input type="checkbox" id="showPass" className='cursor-pointer' onChange={() => setShowPass(!showPass)} />
-        <label htmlFor="showPass" className='cursor-pointer text-sm text-ink font-medium'>Show Password</label>
+        <label htmlFor="showPass" className='cursor-pointer text-xs text-ink font-medium'>Show Password</label>
       </div>
       <div className='w-full text-crimson h-6 text-sm font-medium'>
         <small>{msg}</small>
