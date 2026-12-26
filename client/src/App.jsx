@@ -43,6 +43,13 @@ const App = () => {
       alert('You do not have permission to access the admin view.');
       return;
     }
+    if (!Valid_Views.includes(newView)) {
+      alert('Invalid view.');
+      setView('home');
+      window.history.replaceState({}, '', '/'); // Update the URL to remove any invalid parameter
+      window.scrollTo({ top: 0, behaviour: 'auto' }); // Scroll to top when navigating
+      return;
+    }
     setView(newView);
     const url = newView === 'home' ? '/' : `/?view=${newView}`;
     window.history.replaceState({}, '', url);
@@ -56,6 +63,9 @@ const App = () => {
           <main ref={mainRef} className="flex-1">
             {view === 'home' && (<HomeView onNavigate={handleNavigate} />)}
             {view === 'curriculum' && <CurriculumView  onNavigate={handleNavigate} />}
+            {/* {view === 'library' && <div>Library View</div>}
+            {view === 'practice' && <div>Practice View</div>}
+            {view === 'polls' && <div>Polls View</div>} */}
             {view === 'admin' && <Admin />}
             {view === 'tests' && <TesView onNavigate={handleNavigate} />}
             {view === 'leaderboard' && <div>Leaderboard View</div>}

@@ -40,7 +40,6 @@ router.post("/login", async (req, res) => {
       process.env.JWT_SECRET,
       { expiresIn: "7d" },
     );
-    console.log("Generated JWT token for user:", safeStudent.role);
         const isProd = (process.env.NODE_ENV === "akshaydadarya");
 
     res.cookie("auth_token", token, {

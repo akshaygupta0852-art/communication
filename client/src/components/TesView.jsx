@@ -8,7 +8,7 @@ import { useData } from "../context/Data.context";
 import { useToast } from "../context/Toast.context";
 
 const StudentTest = ({ onNavigate }) => {
-  const { test, student } = useData();
+  const { test, student, setRefreshKey } = useData();
   const { showToast, showDialogue } = useToast();
   const [current, setCurrent] = useState(0);
   const questions = test?.questions || [];
@@ -70,7 +70,6 @@ const answerChecker = (answer) => {
       userId: student?._id
     };
 
-    console.log("Submitting test:", payload);
 
     if (result.marks < test?.passingCredits) {
       showToast(
@@ -91,7 +90,7 @@ const answerChecker = (answer) => {
         credentials: "include"
       });
       const data = await response.json();
-      console.log("Server response:", data);
+      setRefreshKey(prev => prev + 1);
     }
   };
 

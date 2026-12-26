@@ -47,12 +47,12 @@ router.post('/students/submit-test', studentValidate, async (req, res)=>{
             return res.status(404).json({message : "Module not found!", type: 'error'});
         }
         const student = await students.findOne({_id: data.userId});
-        console.log(student);
         if (!student) {
             return res.status(404).json({message : "Please login to submit the test!", type: 'error'});
         }
         student.completedModuleIds
 .push(data.TestOf);
+student.credits += data.marks + testOf?.credits || 0;
         await student.save();
         const test = await tests.findOne({_id: data.testId});
         if (!test) {
