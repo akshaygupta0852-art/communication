@@ -39,7 +39,6 @@ const Login = ({ setAuthMethod, setView }) => {
       if (response.ok) {
         console.log('Login successful:', data);
         localStorage.setItem('isLoggedIn', 'true');
-        localStorage.setItem('user', JSON.stringify(data.student));
         setIsLoggedIn(true);
         setStudent(data?.student);
         setView('home');

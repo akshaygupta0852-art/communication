@@ -5,7 +5,7 @@ const dataContext = createContext();
 
 export const DataProvider = ({ children }) => {
   const [isLoggedIn, setIsLoggedIn] = useState(localStorage.getItem('isLoggedIn') || false);
-  const [student, setStudent] = useState(JSON.parse(localStorage.getItem('user')) || null);
+  const [student, setStudent] = useState(null);
   const [stats, setStats] = useState(null);
   const [leaderboard, setLeaderboard] = useState(null);
   const [activePoll, setActivePoll] = useState(null);
@@ -52,11 +52,28 @@ const fetchPdfs = useCallback(async () => {
     showToast('error', error || 'An error occurred while fetching PDFs.');
   }
 }, []);
-
+const fetchUserData = useCallback(async () => {
+  try {
+    const response = await fetch(`${import.meta.env.VITE_API_URL}/auth/user`, { 
+      Method: 'GET',
+      credentials: 'include' });
+    const data = await response.json();
+    if (data.type === 'success') {
+      setStudent(data.student);
+    }
+    if (data.type === 'error') {
+      showToast(data.type, data.message || 'Failed to fetch user data.');
+    }
+  } catch (error) {
+    console.error('Error fetching user data:', error);
+    showToast('error', error || 'An error occurred while fetching user data.');
+  }
+}, []);
 useEffect(() => {
   fetchModules();
   fetchPdfs();
-}, [fetchModules, fetchPdfs, refreshKey]);
+  fetchUserData();
+}, [fetchModules, fetchPdfs, fetchUserData, refreshKey]);
 
   return (
     <dataContext.Provider value={{ isLoggedIn, pdfs, test, setTest, setPdfs, setRefreshKey, setIsLoggedIn, student, setStudent, stats, setStats, leaderboard, setLeaderboard, activePoll, setActivePoll, modules, setModules }}>

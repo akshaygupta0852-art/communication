@@ -51,7 +51,6 @@ const Signup = ({ setAuthMethod, setView }) => {
                 console.log('Registration successful:', data);
                 
                 localStorage.setItem('isLoggedIn', 'true');
-                localStorage.setItem('user', JSON.stringify(data.student));
                 setIsLoggedIn(true);
                 setRole(data?.student?.role);
                 setMsg(data?.message);
