@@ -5,6 +5,7 @@ const authRoutes = require('./routes/Auth.route');
 const syllabusRoutes = require('./routes/syllabus.route');
 const modulesRoutes = require('./routes/Modules.route');
 const testRoutes = require('./routes/Test.route');
+const leaderboardRoutes = require('./routes/leaderboard.route');
 
 const app = express();
 app.use(express.json());
@@ -21,5 +22,6 @@ app.use('/auth', authRoutes);
 app.use('/admin/syllabus', syllabusRoutes);
 app.use('/admin/syllabus/modules', modulesRoutes);
 app.use('/test', testRoutes);
+app.use('/data', leaderboardRoutes);
 
 module.exports = app;

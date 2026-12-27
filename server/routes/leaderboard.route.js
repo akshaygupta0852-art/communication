@@ -1,0 +1,12 @@
+const router = require('express').Router()
+const students = require('../models/student.model')
+
+router.get('/leaderboard', async (req, res) => {
+  try {
+    const leaderboardData = await students.find({}, { _id: 0, name: 1, credits: 1 }).sort({ credits: -1 }).limit(10)
+    res.status(200).json(leaderboardData)
+    } catch (error) {
+    res.status(500).json({ error: error.message })
+  }
+})
+module.exports = router
