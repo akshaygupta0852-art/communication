@@ -173,7 +173,7 @@ const Navbar = ({ activeView, onNavigate }) => {
               {item.label}
             </button>
           ))}
-          <button
+          {/* <button
             type="button"
             onClick={() => handleNav('tests')}
             className={`w-full text-left px-3 py-2.5 rounded-md text-sm font-medium cursor-pointer ${activeView === 'tests'
@@ -182,7 +182,7 @@ const Navbar = ({ activeView, onNavigate }) => {
               }`}
           >
             Timed Tests
-          </button>
+          </button> */}
           {student?.role === 'admin' && (
             <button
               type="button"
