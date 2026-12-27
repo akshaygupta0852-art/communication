@@ -35,6 +35,28 @@ export const DataProvider = ({ children }) => {
     showToast('error', error || 'An error occurred while fetching modules.');
   }
 }, []);
+
+
+const fetchLeaderboard = useCallback(async () => {
+  try {
+    const response = await fetch(`${import.meta.env.VITE_API_URL}/data/leaderboard`,{
+      Method: 'GET',
+      credentials: 'include'
+    });
+    const data = await response.json();
+    if (data.type === 'success') {
+      console.log('Leaderboard data fetched successfully:', data.leaderboard);
+      setLeaderboard(data.leaderboard);
+    }
+    if (data.type === 'error') {
+      showToast(data.type, data.message || 'Failed to fetch leaderboard.');
+    }
+  } catch (error) {
+    console.error('Error fetching leaderboard:', error);
+    showToast('error', error || 'An error occurred while fetching leaderboard.');
+  }
+}, []);
+
 const fetchPdfs = useCallback(async () => {
   try {
     const response = await fetch(`${import.meta.env.VITE_API_URL}/admin/syllabus/modules/pdfs`, { credentials: 'include' });
@@ -52,6 +74,9 @@ const fetchPdfs = useCallback(async () => {
     showToast('error', error || 'An error occurred while fetching PDFs.');
   }
 }, []);
+
+// User data fetching function
+
 const fetchUserData = useCallback(async () => {
   try {
     const response = await fetch(`${import.meta.env.VITE_API_URL}/auth/user`, { 
@@ -72,8 +97,9 @@ const fetchUserData = useCallback(async () => {
 useEffect(() => {
   fetchModules();
   fetchPdfs();
+  fetchLeaderboard();
   fetchUserData();
-}, [fetchModules, fetchPdfs, fetchUserData, refreshKey]);
+}, [fetchModules, fetchPdfs, fetchLeaderboard, fetchUserData, refreshKey]);
 
   return (
     <dataContext.Provider value={{ isLoggedIn, pdfs, test, setTest, setPdfs, setRefreshKey, setIsLoggedIn, student, setStudent, stats, setStats, leaderboard, setLeaderboard, activePoll, setActivePoll, modules, setModules }}>

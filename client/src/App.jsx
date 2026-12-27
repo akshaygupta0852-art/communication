@@ -8,6 +8,7 @@ const CurriculumView = lazy(() => import('./components/CurriculumView')); // Laz
 const Auth = lazy(()=> import('./pages/Auth')); // Lazy load Auth page
 const Admin = lazy(() => import('./pages/Admin')); // Lazy load Admin page
 const TesView = lazy(() => import('./components/TesView')); // Lazy load TesView component
+const Leaderboard = lazy(() => import('./components/Leaderboard')); // Lazy load Leaderboard component
 
 const Valid_Views = [
   'home',
@@ -68,7 +69,7 @@ const App = () => {
             {view === 'polls' && <div>Polls View</div>} */}
             {view === 'admin' && <Admin />}
             {view === 'tests' && <TesView onNavigate={handleNavigate} />}
-            {view === 'leaderboard' && <div>Leaderboard View</div>}
+            {view === 'leaderboard' && <Suspense fallback={<div>Loading Leaderboard...</div>}><Leaderboard /></Suspense>}
           </main>
           <Footer onNavigate={handleNavigate} />
         </>
