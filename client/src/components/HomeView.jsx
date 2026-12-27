@@ -1,10 +1,10 @@
 import { ArrowRight, BookOpen, CheckCircle2, FileText, Flame, Timer, Trophy } from 'lucide-react';
 import { useData } from '../context/Data.context.jsx';
 
-const HERO_IMG = '/src/assets/images/hero_communication_seminar_1797629890258.jpg';
-const LIBRARY_IMG = '/src/assets/images/library_grammar_archive_1797629889623.jpg';
-const SPEAKING_IMG = '/src/assets/images/practice_public_speaking_1797629892983.jpg';
-const COURTYARD_IMG = '/src/assets/images/campus_debate_courtyard_1797629891293.jpg';
+const HERO_IMG = '/src/assets/images/image1.webp';
+const LIBRARY_IMG = '/src/assets/images/image2.webp';
+const SPEAKING_IMG = '/src/assets/images/image3.webp';
+const COURTYARD_IMG = '/src/assets/images/image4.webp';
 
 const HomeView = ({ stats, topLeaders, activePoll , onNavigate }) => {
     const { student } = useData();
@@ -44,10 +44,10 @@ const HomeView = ({ stats, topLeaders, activePoll , onNavigate }) => {
                             {student ? (
                                 <button
                                     type="button"
-                                    onClick={() => onNavigate('practice')}
+                                    onClick={() => onNavigate('curriculum')}
                                     className="inline-flex items-center gap-2 px-6 py-3 text-sm font-medium text-white bg-oxford hover:bg-oxford-hover rounded-md transition-colors cursor-pointer"
                                 >
-                                    Continue Practice
+                                    Check Curriculum
                                     <ArrowRight className="w-4 h-4" aria-hidden="true" />
                                 </button>
                             ) : (
