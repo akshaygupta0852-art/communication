@@ -45,7 +45,7 @@ const fetchLeaderboard = useCallback(async () => {
     });
     const data = await response.json();
     if (data.type === 'success') {
-      console.log('Leaderboard data fetched successfully:', data.leaderboard);
+      
       setLeaderboard(data.leaderboard);
     }
     if (data.type === 'error') {
