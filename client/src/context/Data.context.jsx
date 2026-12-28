@@ -100,7 +100,7 @@ const fetchUserData = useCallback(async () => {
 
 const fetchLibraryResources = useCallback(async () => {
   try {
-    const response = await fetch(`${import.meta.env.VITE_API_URL}/library`, {
+    const response = await fetch(`${import.meta.env.VITE_API_URL}/library/all`, {
       Method: 'GET',
     });
     const data = await response.json();

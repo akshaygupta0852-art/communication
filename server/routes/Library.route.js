@@ -18,8 +18,11 @@ router.get("/all", async (req, res) => {
 });
 
 // Upload a new library resource
-router.post("/upload", validateAdmin, upload.single("pdf"), async (req, res) => {
-  const { title, pages, description } = req.body;
+router.post("/upload", validateAdmin, upload.single("file"), async (req, res) => {
+  const data = req.body;
+  const { title, pages, description } = data;
+  console.log("Received data:", data);
+  console.log("Received file:", req.file);
   try {
     const uploadResult = await uploadToCloudinary(req.file.buffer, "libraryResources", `${Date.now()}_${req.file.originalname}`);
     const newLibraryResource = new Library({
