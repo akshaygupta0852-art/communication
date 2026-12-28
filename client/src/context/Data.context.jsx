@@ -9,6 +9,7 @@ export const DataProvider = ({ children }) => {
   const [stats, setStats] = useState(null);
   const [leaderboard, setLeaderboard] = useState(null);
   const [activePoll, setActivePoll] = useState(null);
+  const [libraryResources, setLibraryResources] = useState(null);
   const [modules, setModules] = useState(null);
   const [pdfs, setPdfs] = useState(null);
   const [refreshKey, setRefreshKey] = useState(0);
@@ -94,15 +95,39 @@ const fetchUserData = useCallback(async () => {
     showToast('error', error || 'An error occurred while fetching user data.');
   }
 }, []);
+
+// fetch library resources function
+
+const fetchLibraryResources = useCallback(async () => {
+  try {
+    const response = await fetch(`${import.meta.env.VITE_API_URL}/library`, {
+      Method: 'GET',
+    });
+    const data = await response.json();
+    if (data.type === 'success') {
+      setLibraryResources(data.libraryResources);
+    }
+    if (data.type === 'error') {
+      showToast(data.type, data.message || 'Failed to fetch library resources.');
+    }
+  } catch (error) {
+    console.error('Error fetching library resources:', error);
+    showToast('error', error || 'An error occurred while fetching library resources.');
+  }
+}, []);
+
 useEffect(() => {
   fetchModules();
   fetchPdfs();
   fetchLeaderboard();
   fetchUserData();
-}, [fetchModules, fetchPdfs, fetchLeaderboard, fetchUserData, refreshKey]);
+  fetchLibraryResources();
+}, [fetchModules, fetchPdfs, fetchLibraryResources, fetchLeaderboard, fetchUserData, refreshKey]);
 
   return (
-    <dataContext.Provider value={{ isLoggedIn, pdfs, test, setTest, setPdfs, setRefreshKey, setIsLoggedIn, student, setStudent, stats, setStats, leaderboard, setLeaderboard, activePoll, setActivePoll, modules, setModules }}>
+    <dataContext.Provider value={{ isLoggedIn, pdfs, test,
+    libraryResources, setLibraryResources,
+    setTest, setPdfs, setRefreshKey, setIsLoggedIn, student, setStudent, stats, setStats, leaderboard, setLeaderboard, activePoll, setActivePoll, modules, setModules }}>
       {children}
     </dataContext.Provider>
   );

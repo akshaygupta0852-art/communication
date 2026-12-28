@@ -1,15 +1,15 @@
 const router = require("express").Router();
 const Library = require("../models/library.model");
-const validateAdmin = require("../middleware/validateAdmin");
+const validateAdmin = require("../middleware/adminvalidate.token");
 const upload = require("../middleware/multer");
 const { uploadToCloudinary, deleteFromCloudinary } = require("../config/cloudinary.config");
 
 // Get all library resources
 
-router.get("/", async (req, res) => {
+router.get("/all", async (req, res) => {
   try {
     const libraryResources = await Library.find();
-    res.status(200).json(libraryResources);
+    res.status(200).json({ message: "Library resources fetched successfully", type: "success", libraryResources });
   } catch (error) {
     res
       .status(500)
@@ -18,7 +18,7 @@ router.get("/", async (req, res) => {
 });
 
 // Upload a new library resource
-router.post("/", validateAdmin, upload.single("pdf"), async (req, res) => {
+router.post("/upload", validateAdmin, upload.single("pdf"), async (req, res) => {
   const { title, pages, description } = req.body;
   try {
     const uploadResult = await uploadToCloudinary(req.file.buffer, "libraryResources", `${Date.now()}_${req.file.originalname}`);
@@ -39,7 +39,7 @@ router.post("/", validateAdmin, upload.single("pdf"), async (req, res) => {
 });
 
 // Delete a library resource by ID
-router.delete("/:id", async (req, res) => {
+router.delete("/delete/:id", async (req, res) => {
   const { id } = req.params;
   try {
     const libraryResource = await Library.findById(id);
