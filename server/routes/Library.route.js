@@ -18,13 +18,14 @@ router.get("/", async (req, res) => {
 });
 
 // Upload a new library resource
-router.post("/", validateAdmin, upload.single("file"), async (req, res) => {
-  const { fileName, title, url, pages, description } = req.body;
+router.post("/", validateAdmin, upload.single("pdf"), async (req, res) => {
+  const { title, pages, description } = req.body;
   try {
+    const uploadResult = await uploadToCloudinary(req.file.buffer, "libraryResources", `${Date.now()}_${req.file.originalname}`);
     const newLibraryResource = new Library({
-      fileName,
+      fileName: uploadResult.public_id,
       title,
-      url,
+      url : uploadResult.secure_url,
       pages,
       description
     });
@@ -41,6 +42,11 @@ router.post("/", validateAdmin, upload.single("file"), async (req, res) => {
 router.delete("/:id", async (req, res) => {
   const { id } = req.params;
   try {
+    const libraryResource = await Library.findById(id);
+    if (!libraryResource) {
+      return res.status(404).json({ message: "Library resource not found", type: "error" });
+    }
+    await deleteFromCloudinary(libraryResource.fileName);
     await Library.findByIdAndDelete(id);
     res.status(200).json({ message: "Library resource deleted successfully", type: "success" });
   } catch (error) {
