@@ -1,5 +1,8 @@
 const router = require("express").Router();
 const Library = require("../models/library.model");
+const validateAdmin = require("../middleware/validateAdmin");
+const upload = require("../middleware/multer");
+const { uploadToCloudinary, deleteFromCloudinary } = require("../config/cloudinary.config");
 
 // Get all library resources
 
@@ -15,7 +18,7 @@ router.get("/", async (req, res) => {
 });
 
 // Upload a new library resource
-router.post("/", async (req, res) => {
+router.post("/", validateAdmin, upload.single("file"), async (req, res) => {
   const { fileName, title, url, pages, description } = req.body;
   try {
     const newLibraryResource = new Library({
