@@ -4,15 +4,15 @@ import { useData } from '../context/Data.context';
 import { useToast } from '../context/Toast.context';
 import TesView from './TesView';
 
-const CurriculumView = ({onNavigate}) => {
+const CurriculumView = ({ onNavigate }) => {
     const { modules, pdfs, student, setTest } = useData();
     const [expandedModule, setExpandedModule] = useState(null);
     const [busyId, setBusyId] = useState(null);
     const completedModules = student?.completedModuleIds || [];
     const completedCount = completedModules.length;
-    const {showToast} = useToast();
+    const { showToast } = useToast();
     const handleComplete = async (mod) => {
-        try{
+        try {
             const response = await fetch(`${import.meta.env.VITE_API_URL}/test/students/complete-module/?moduleId=${mod._id}`, {
                 method: 'GET',
                 headers: {
@@ -116,6 +116,14 @@ const CurriculumView = ({onNavigate}) => {
                                                     ))}
                                                 </ul>
                                             </div>
+                                            <div>
+                                                <h3 className='text-sm mt-3 font-semibold text-ink mb-2'>Learning Outcomes</h3>
+                                                <ul className='space-y-1.5 text-sm pl-5 list-disc text-ink-muted mt-3'>
+                                                    {mod?.outcomes?.map((outcome, idx) => (
+                                                        <li key={idx}>{outcome}</li>
+                                                    ))}
+                                                </ul>
+                                            </div>
                                         </div>
                                         <div className='pt-4 border-t border-line flex flex-wrap items-center justify-between gap-4'>
                                             <div className='flex flex-wrap gap-3'>
@@ -135,8 +143,8 @@ const CurriculumView = ({onNavigate}) => {
                                                 disabled={isDone || false}
                                                 onClick={() => handleComplete(mod)}
                                                 className={`inline-flex items-center gap-2 px-4 py-2 text-sm font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${isDone
-                                                        ? 'bg-forest/10 text-forest cursor-default'
-                                                        : 'bg-oxford hover:bg-oxford-hover text-white'
+                                                    ? 'bg-forest/10 text-forest cursor-default'
+                                                    : 'bg-oxford hover:bg-oxford-hover text-white'
                                                     }`}
                                             >
                                                 <Check className="w-4 h-4" aria-hidden="true" />
