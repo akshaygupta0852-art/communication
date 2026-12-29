@@ -14,6 +14,7 @@ export const DataProvider = ({ children }) => {
   const [pdfs, setPdfs] = useState(null);
   const [refreshKey, setRefreshKey] = useState(0);
   const [test, setTest] = useState(null);
+  const [totalMembers, setTotalMembers] = useState(null);
   const { showToast } = useToast();
 
  const fetchModules = useCallback(async () => {
@@ -116,17 +117,38 @@ const fetchLibraryResources = useCallback(async () => {
   }
 }, []);
 
+const fetchTotalMembers = useCallback(async () => {
+  try {
+    const response = await fetch(`${import.meta.env.VITE_API_URL}/students/total-members`, {
+      method: 'GET',
+      credentials: 'include'
+    });
+    const data = await response.json();
+    if (data.type === 'success') {
+      setTotalMembers(data.allStudents);
+    }
+    if (data.type === 'error') {
+      showToast(data.type, data.message || 'Failed to fetch total members.');
+    }
+  } catch (error) {
+    console.error('Error fetching total members:', error);
+    showToast('error', error || 'An error occurred while fetching total members.');
+  }
+}, []);
+
 useEffect(() => {
   fetchModules();
   fetchPdfs();
   fetchLeaderboard();
   fetchUserData();
   fetchLibraryResources();
-}, [fetchModules, fetchPdfs, fetchLibraryResources, fetchLeaderboard, fetchUserData, refreshKey]);
+  fetchTotalMembers();
+}, [fetchModules, fetchPdfs, fetchLibraryResources, fetchLeaderboard, fetchUserData, fetchTotalMembers, refreshKey]);
 
   return (
     <dataContext.Provider value={{ isLoggedIn, pdfs, test,
     libraryResources, setLibraryResources,
+    totalMembers, setTotalMembers,
     setTest, setPdfs, setRefreshKey, setIsLoggedIn, student, setStudent, stats, setStats, leaderboard, setLeaderboard, activePoll, setActivePoll, modules, setModules }}>
       {children}
     </dataContext.Provider>

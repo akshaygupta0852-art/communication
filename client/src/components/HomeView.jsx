@@ -6,8 +6,8 @@ const LIBRARY_IMG = '/src/assets/images/image2.webp';
 const SPEAKING_IMG = '/src/assets/images/image3.webp';
 const COURTYARD_IMG = '/src/assets/images/image4.webp';
 
-const HomeView = ({ stats, topLeaders, activePoll , onNavigate }) => {
-    const { student } = useData();
+const HomeView = ({ stats, activePoll, topLeaders, onNavigate }) => {
+    const { student, libraryResources, totalMembers, leaderboard, modules } = useData();
     return (
         <div className="space-y-20 pb-8">
             {/* 1. Editorial Split Hero */}
@@ -74,7 +74,8 @@ const HomeView = ({ stats, topLeaders, activePoll , onNavigate }) => {
                         <div className="relative h-full min-h-[300px] lg:min-h-[430px] rounded-lg overflow-hidden bg-[#EBE6DF] border border-line">
                             <img
                                 src={HERO_IMG}
-                                loading='lazy'
+                                fetchPriority="high"
+                                loading='eager'
                                 alt="College students participating in a Communication Club English seminar around an oak library table"
                                 referrerPolicy="no-referrer"
                                 className="w-full h-full object-cover"
@@ -89,28 +90,28 @@ const HomeView = ({ stats, topLeaders, activePoll , onNavigate }) => {
                 {/* 4-column summary strip below hero */}
                 <div className="mt-12 pt-8 border-t border-[#E5E0D8] grid grid-cols-2 lg:grid-cols-4 gap-8 gsap-reveal">
                     <div>
-                        <p className="font-mono-nums text-3xl font-semibold text-[#1A1816]">
-                            {stats?.totalStudents ?? 6}
+                        <p className="font-mono-nums text-3xl font-semibold text-ink">
+                            {totalMembers?.length ?? 6}
                         </p>
-                        <p className="text-sm text-[#5C564E] mt-1">Active club members</p>
+                        <p className="text-sm text-ink-muted mt-1">Active club members</p>
                     </div>
                     <div>
-                        <p className="font-mono-nums text-3xl font-semibold text-[#1A1816]">
-                            {stats?.moduleCount ?? 6}
+                        <p className="font-mono-nums text-3xl font-semibold text-ink">
+                            {modules?.length ?? 6}
                         </p>
-                        <p className="text-sm text-[#5C564E] mt-1">Structured syllabus units</p>
+                        <p className="text-sm text-ink-muted mt-1">Structured syllabus units</p>
                     </div>
                     <div>
-                        <p className="font-mono-nums text-3xl font-semibold text-[#1A1816]">
-                            {stats?.pdfCount ?? 6}
+                        <p className="font-mono-nums text-3xl font-semibold text-ink">
+                            {libraryResources?.length ?? 6}
                         </p>
-                        <p className="text-sm text-[#5C564E] mt-1">Downloadable PDF workbooks</p>
+                        <p className="text-sm text-ink-muted mt-1">Downloadable PDF workbooks</p>
                     </div>
                     <div>
                         <p className="font-mono-nums text-3xl font-semibold text-[#1A1816]">
                             {stats?.activePolls ?? 2}
                         </p>
-                        <p className="text-sm text-[#5C564E] mt-1">Live timed polls open</p>
+                        <p className="text-sm text-ink-muted mt-1">Live timed polls open</p>
                     </div>
                 </div>
             </section>
@@ -139,17 +140,17 @@ const HomeView = ({ stats, topLeaders, activePoll , onNavigate }) => {
             <section className="max-w-7xl mx-auto px-5 sm:px-8 gsap-reveal">
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
                     <div>
-                        <h2 className="font-display text-3xl font-medium text-[#1A1816]">
+                        <h2 className="font-display text-3xl font-medium text-ink">
                             Study resources &amp; daily drills
                         </h2>
-                        <p className="text-sm text-[#5C564E] mt-1.5">
+                        <p className="text-sm text-ink-muted mt-1.5">
                             Move cleanly from clear grammar theory to Easy, Medium, and Hard exercises.
                         </p>
                     </div>
                     <button
                         type="button"
                         onClick={() => onNavigate('curriculum')}
-                        className="text-sm font-medium text-[#1B3B6F] hover:underline inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
+                        className="text-sm font-medium text-oxford hover:underline inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap"
                     >
                         View full syllabus
                         <ArrowRight className="w-4 h-4" aria-hidden="true" />
@@ -259,9 +260,9 @@ const HomeView = ({ stats, topLeaders, activePoll , onNavigate }) => {
                         </div>
 
                         <div className="divide-y divide-[#E5E0D8] flex-1">
-                            {topLeaders?.slice(0, 5).map((entry) => (
+                            {leaderboard?.slice(0, 2).map((entry, index) => (
                                 <div
-                                    key={entry.id}
+                                    key={index}
                                     className="py-3.5 flex items-center justify-between gap-4"
                                 >
                                     <div className="flex items-center gap-4 min-w-0">
@@ -269,22 +270,18 @@ const HomeView = ({ stats, topLeaders, activePoll , onNavigate }) => {
                                             className={`font-mono-nums text-sm font-semibold w-6 text-center ${entry.rank === 1 ? 'text-[#8C5A2B]' : 'text-[#5C564E]'
                                                 }`}
                                         >
-                                            {String(entry.rank).padStart(2, '0')}
+                                            {String(index + 1).padStart(2, '0')}
                                         </span>
                                         <div className="min-w-0">
                                             <p className="text-sm font-semibold text-[#1A1816] truncate">
-                                                {entry.name}
-                                            </p>
-                                            <p className="text-xs font-mono-nums text-[#5C564E]">
-                                                {entry.rollNo} · {entry.streak}d streak
+                                                {entry.username}
                                             </p>
                                         </div>
                                     </div>
                                     <div className="text-right shrink-0">
                                         <p className="font-mono-nums text-sm font-semibold text-[#1B3B6F]">
-                                            {entry.weeklyCredits} pts
+                                            {entry.credits} pts
                                         </p>
-                                        <p className="text-xs text-[#5C564E]">this week</p>
                                     </div>
                                 </div>
                             ))}

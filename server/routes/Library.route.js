@@ -21,8 +21,7 @@ router.get("/all", async (req, res) => {
 router.post("/upload", validateAdmin, upload.single("file"), async (req, res) => {
   const data = req.body;
   const { title, pages, description } = data;
-  console.log("Received data:", data);
-  console.log("Received file:", req.file);
+  
   try {
     const uploadResult = await uploadToCloudinary(req.file.buffer, "libraryResources", `${Date.now()}_${req.file.originalname}`);
     const newLibraryResource = new Library({
@@ -35,6 +34,7 @@ router.post("/upload", validateAdmin, upload.single("file"), async (req, res) =>
     await newLibraryResource.save();
     res.status(201).json({ message: "Library resource uploaded successfully", type: "success", newLibraryResource });
   } catch (error) {
+    console.error("Error uploading library resource:", error);
     res
       .status(500)
       .json({ message: "Error uploading library resource", type: "error", error });

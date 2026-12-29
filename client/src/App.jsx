@@ -9,11 +9,13 @@ const Auth = lazy(()=> import('./pages/Auth')); // Lazy load Auth page
 const Admin = lazy(() => import('./pages/Admin')); // Lazy load Admin page
 const TesView = lazy(() => import('./components/TesView')); // Lazy load TesView component
 const Leaderboard = lazy(() => import('./components/Leaderboard')); // Lazy load Leaderboard component
+const Library = lazy(() => import('./components/Library')); // Lazy load Library component
 
 const Valid_Views = [
   'home',
   'curriculum',
   'tests',
+  'library',
   'leaderboard',
   'admin',
   'auth'
@@ -64,8 +66,8 @@ const App = () => {
           <main ref={mainRef} className="flex-1">
             {view === 'home' && (<HomeView onNavigate={handleNavigate} />)}
             {view === 'curriculum' && <CurriculumView  onNavigate={handleNavigate} />}
-            {/* {view === 'library' && <div>Library View</div>}
-            {view === 'practice' && <div>Practice View</div>}
+            {view === 'library' && <Library />}
+            {/* {view === 'practice' && <div>Practice View</div>}
             {view === 'polls' && <div>Polls View</div>} */}
             {view === 'admin' && <Admin />}
             {view === 'tests' && <TesView onNavigate={handleNavigate} />}

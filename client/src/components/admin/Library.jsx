@@ -40,6 +40,19 @@ const Library = () => {
         }
     }
 
+const deleteResource = async (resourceId) => {
+    try {
+        const response = await fetch(`${import.meta.env.VITE_API_URL}/library/delete/${resourceId}`, {credentials: 'include', method: 'DELETE'});
+        const data = await response.json();
+        if (data.type === 'success') {
+            setRefreshKey(prev => prev + 1);
+            showToast('success', data.message || 'Resource deleted successfully.');
+        }
+    }catch (err) {
+        console.error('Error deleting resource:', err);
+    }
+};
+
     return (
         <div className='flex flex-col'>
             <h1 className='text-2xl font-semibold font-display mb-3'>Library Management</h1>
@@ -73,14 +86,19 @@ const Library = () => {
                 </form>
                 <div className='bg-white p-5 rounded-lg shadow-md flex flex-col overflow-y-auto gap-3'>
                     {libraryResources?.length > 0 ? libraryResources.map((resource) => (
-                        <div key={resource._id} className='border hover:border-ink/40 hover:bg-ink-muted/10 transition-colors duration-300 border-line rounded-lg p-3 flex flex-col gap-2'>
+                        <div key={resource._id} className='border hover:border-ink/40 hover:bg-ink-muted/3 cursor-default transition-colors duration-300 border-line rounded-lg p-3 flex flex-col gap-2'>
                             <div className='flex justify-between items-center'>
                                 <span className='font-medium text-ink'>{resource.title}</span>
                                 <span className='text-xs text-ink-muted'>Pages: {resource.pages}</span>
                             </div>
 
                             <p className='text-xs text-ink-muted'>{resource.description}</p>
+                        <div className='flex justify-between items-center'>
+                                                        <button type='button' onClick={()=>{
+                                                            deleteResource(resource._id)
+                                                        }} className='text-xs text-crimson cursor-pointer hover:underline'>Delete</button>
                             <a href={resource.url} target="_blank" rel="noopener noreferrer" className='text-xs text-right text-oxford hover:underline'>View Resource</a>
+                        </div>
 
                         </div>
                     )) : (

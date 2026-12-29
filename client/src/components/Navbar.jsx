@@ -6,6 +6,7 @@ const Navbar = ({ activeView, onNavigate }) => {
   // navigation items for the navbar, excluding 'home' and 'admin' views
   const Nav_Items = [
     { id: 'curriculum', label: 'Curriculum' },
+    { id: 'library', label: 'Library'},
     { id: 'leaderboard', label: 'Leaderboard' },
   ];
   const { student, setIsLoggedIn } = useData();
@@ -112,24 +113,6 @@ const Navbar = ({ activeView, onNavigate }) => {
                         Admin Console
                       </button>)
                   }
-                  <button
-                    type="button"
-                    role="menuitem"
-                    onClick={() => handleNav('tests')}
-                    className="w-full px-4 py-2 text-left text-sm text-ink hover:bg-surface-muted flex items-center gap-2.5 cursor-pointer"
-                  >
-                    <Timer className="w-4 h-4 text-ink-muted" aria-hidden="true" />
-                    Timed Tests
-                  </button>
-                  <button
-                    type="button"
-                    role="menuitem"
-                    onClick={() => handleNav('polls')}
-                    className="w-full px-4 py-2 text-left text-sm text-ink hover:bg-surface-muted flex items-center gap-2.5 cursor-pointer"
-                  >
-                    <ClipboardList className="w-4 h-4 text-ink-muted" aria-hidden="true" />
-                    Polls & Tasks
-                  </button>
                   <div className="my-1 border-t border-line" />
                   <button
                     type="button"
