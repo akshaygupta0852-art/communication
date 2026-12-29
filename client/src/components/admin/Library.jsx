@@ -84,7 +84,7 @@ const deleteResource = async (resourceId) => {
                     <p className='text-xs text-muted'>Supported formats: PDF</p>
                     <button type="submit" className='bg-oxford hover:bg-oxford-hover cursor-pointer text-white px-4 py-2 rounded-lg transition-colors duration-300'>Upload Resource</button>
                 </form>
-                <div className='bg-white p-5 rounded-lg shadow-md flex flex-col overflow-y-auto gap-3'>
+                <div className='bg-white p-5 rounded-lg shadow-md flex max-h-120 overflow-scroll flex-col gap-3'>
                     {libraryResources?.length > 0 ? libraryResources.map((resource) => (
                         <div key={resource._id} className='border hover:border-ink/40 hover:bg-ink-muted/3 cursor-default transition-colors duration-300 border-line rounded-lg p-3 flex flex-col gap-2'>
                             <div className='flex justify-between items-center'>
