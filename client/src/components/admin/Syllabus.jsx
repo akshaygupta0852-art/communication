@@ -13,11 +13,12 @@ const Syllabus = () => {
     const [message, setMessage] = useState('');
     const { showToast } = useToast();
     const { modules, setRefreshKey } = useData();
+    const { loading, setLoading } = useData();
 
     // create syllabus unit
 
     const handleCreateModule = async (e) => {
-        console.log('Creating module with:', { modWeek, modTitle, modCat, modDiff, modSummary, modTopics, modCredits });
+        setLoading(true);
         e.preventDefault();
         try {
             const response = await fetch(`${import.meta.env.VITE_API_URL}/admin/syllabus/add`, {
@@ -49,6 +50,7 @@ const Syllabus = () => {
                 setTimeout(() => setMessage(''), 3000); // Clear message after 3 seconds
                 setRefreshKey(prev => prev + 1); // Trigger a refresh to fetch the updated modules
                 showToast(data.type, data.message || 'Syllabus unit created successfully!');
+                setLoading(false);
             } else {
                 showToast(data.type, data.message || 'Failed to create syllabus unit.');
             }
@@ -56,8 +58,10 @@ const Syllabus = () => {
             console.error('Error creating module:', error);
             showToast('error', error || 'An error occurred while creating the syllabus unit.');
         }
+        setLoading(false);
     };
     const handleDeleteModule = async (moduleId) => {
+        setLoading(true);
         try {
             const response = await fetch(`${import.meta.env.VITE_API_URL}/admin/syllabus/delete/${moduleId}`, {
                 method: 'DELETE',
@@ -65,6 +69,7 @@ const Syllabus = () => {
             });
             const data = await response.json();
             if (data.type === 'success') {
+                setLoading(false);
                 setMessage('Syllabus unit deleted successfully!');
                 setTimeout(() => setMessage(''), 3000); // Clear message after 3 seconds
                 setRefreshKey(prev => prev + 1); // Trigger a refresh to fetch the updated modules
@@ -120,7 +125,7 @@ const Syllabus = () => {
                     </div>
                     <div className="text-xs h-7 text-ink-muted">Note: Topics should be separated by new lines.<br />{message && <p className="text-sm text-crimson">{message}</p>}</div>
 
-                    <button type="submit" className="w-full py-2.5 text-sm font-medium text-white bg-oxford hover:bg-oxford-hover rounded-md cursor-pointer">
+                    <button disabled={loading} type="submit" className="w-full py-2.5 text-sm font-medium text-white bg-oxford hover:bg-oxford-hover rounded-md cursor-pointer">
                         Save Syllabus Unit
                     </button>
                 </form>
@@ -136,6 +141,7 @@ const Syllabus = () => {
                             <div className="flex gap-2 flex-col">
                                 <button
                                     type="button"
+                                    disabled={loading}
                                     onClick={() => handleDeleteModule(m?._id)}
                                     className="px-2.5 py-1 text-xs text-crimson border border-crimson/25 rounded hover:bg-crimson/8 cursor-pointer"
                                 >

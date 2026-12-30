@@ -49,6 +49,7 @@ const Modules = () => {
     };
     // delete pdf from module
     const handleModuleDelete = async (moduleId, pdfId) => {
+        setLoading(true);
         if (!moduleId || !pdfId) {
             console.error('Missing required fields for PDF deletion.');
             return;
@@ -62,8 +63,9 @@ const Modules = () => {
             if (!response.ok) {
                 showToast('error', `Failed to delete PDF. Status: ${response.status}`);
                 throw new Error(`HTTP error! status: ${response.status}`);
+                return;
             }
-
+            setLoading(false);
             const data = await response.json();
             console.log('PDF deleted successfully:', data);
             showToast(data.type, data.message || 'PDF deleted successfully!');
@@ -146,7 +148,7 @@ const Modules = () => {
                                                 <span className="text-sm text-ink">{pdf.title}</span>
                                                 <div className="flex items-center gap-4">
                                                     <a href={pdf.url} target="_blank" rel="noopener noreferrer" className="text-xs text-oxford hover:underline">View</a>
-                                                    <button type="button" onClick={() => handleModuleDelete(selectedModule._id, pdf._id)} className="text-xs cursor-pointer text-crimson hover:underline">Delete</button>
+                                                    <button disabled={loading} type="button" onClick={() => handleModuleDelete(selectedModule._id, pdf._id)} className="text-xs cursor-pointer text-crimson hover:underline">Delete</button>
                                                 </div>
                                             </li>
                                         ))}

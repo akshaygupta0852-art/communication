@@ -6,9 +6,10 @@ const Login = ({ setAuthMethod, setView }) => {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [msg, setMsg] = useState('');
-  const { setIsLoggedIn, setStudent } = useData();
+  const { setIsLoggedIn, setStudent, loading, setLoading } = useData();
 
   const handleSubmit = async (e) => {
+    setLoading(true);
     e.preventDefault();
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
     if (!email || !password) {
@@ -47,6 +48,7 @@ const Login = ({ setAuthMethod, setView }) => {
         setMsg(data?.message);
         setTimeout(() => setMsg(''), 2000);
       }
+      setLoading(false);
     } catch (error) { console.error('Error during login:', error); }
   };
 
@@ -75,7 +77,7 @@ const Login = ({ setAuthMethod, setView }) => {
       <div className='w-full text-crimson h-6 text-sm font-medium'>
         <small>{msg}</small>
       </div>
-      <button type='submit' className='bg-oxford cursor-pointer active:scale-90 hover:bg-oxford-dark text-white font-medium text-sm rounded-md py-1.5 px-3 w-full transition-colors mt-5'>Sign In</button>
+      <button disabled={loading} type='submit' className='bg-oxford cursor-pointer active:scale-90 hover:bg-oxford-dark text-white font-medium text-sm rounded-md py-1.5 px-3 w-full transition-colors mt-5'>Sign In</button>
       <small className='text-xs text-ink-muted'>Don't have an account? <span className='text-oxford cursor-pointer hover:underline' onClick={() => setAuthMethod('signup')}>Sign Up</span></small>
     </form>
   )
