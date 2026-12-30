@@ -16,6 +16,7 @@ export const DataProvider = ({ children }) => {
   const [test, setTest] = useState(null);
   const [totalMembers, setTotalMembers] = useState(null);
   const { showToast } = useToast();
+  const [loading, setLoading] = useState(false);
 
  const fetchModules = useCallback(async () => {
   try {
@@ -148,6 +149,7 @@ useEffect(() => {
   return (
     <dataContext.Provider value={{ isLoggedIn, pdfs, test,
     libraryResources, setLibraryResources,
+    loading, setLoading,
     totalMembers, setTotalMembers,
     setTest, setPdfs, setRefreshKey, setIsLoggedIn, student, setStudent, stats, setStats, leaderboard, setLeaderboard, activePoll, setActivePoll, modules, setModules }}>
       {children}

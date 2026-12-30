@@ -6,7 +6,7 @@ import { useToast } from '../../context/Toast.context';
 
 
 const Modules = () => {
-    const { modules, pdfs, setRefreshKey } = useData();
+    const { modules, pdfs, loading, setLoading, setRefreshKey } = useData();
     const [selectedModule, setSelectedModule] = useState(modules && modules.length > 0 ? modules[0] : null);
     const [pdfTitle, setPdfTitle] = useState('');
     const [pdfFile, setPdfFile] = useState(null);
@@ -40,7 +40,7 @@ const Modules = () => {
             setPdfTitle('');
             setPdfFile(null);
             setRefreshKey(prev => prev + 1); // Trigger a refresh to fetch the updated modules and PDFs
-
+            setLoading(false);
             showToast(data.type, data.message || 'PDF uploaded successfully!');
         } catch (error) {
             console.error('Error uploading PDF:', error);
@@ -122,8 +122,9 @@ const Modules = () => {
                                     className="w-full text-xs text-ink-muted"
                                 />
                             </div>
-                            <button type="submit" onClick={(e) => {
+                            <button disabled={loading} type="submit" onClick={(e) => {
                                 e.preventDefault();
+                                setLoading(true);
                                 handleModuleUpload(selectedModule?._id, pdfTitle, pdfFile)
                             }} className="w-full py-2.5 text-sm font-medium text-white bg-oxford hover:bg-oxford-hover rounded-md cursor-pointer inline-flex items-center justify-center gap-2">
                                 <Upload className="w-4 h-4" aria-hidden="true" />

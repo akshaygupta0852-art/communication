@@ -8,6 +8,7 @@ const Navbar = ({ activeView, onNavigate }) => {
     { id: 'curriculum', label: 'Curriculum' },
     { id: 'library', label: 'Library'},
     { id: 'leaderboard', label: 'Leaderboard' },
+    { id: 'chat', label: 'Chat' },
   ];
   const { student, setIsLoggedIn } = useData();
 

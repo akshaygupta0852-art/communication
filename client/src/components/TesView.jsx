@@ -8,7 +8,7 @@ import { useData } from "../context/Data.context";
 import { useToast } from "../context/Toast.context";
 
 const StudentTest = ({ onNavigate }) => {
-  const { test, student, setRefreshKey } = useData();
+  const { test, student, setRefreshKey, loading, setLoading } = useData();
   const { showToast, showDialogue } = useToast();
   const [current, setCurrent] = useState(0);
   const questions = test?.questions || [];
@@ -58,6 +58,7 @@ const answerChecker = (answer) => {
   };
 
   const onSubmitTest = async () => {
+    setLoading(true);
     const result = calculateResult();
 
     const payload = {
@@ -89,7 +90,13 @@ const answerChecker = (answer) => {
         body: JSON.stringify(payload),
         credentials: "include"
       });
+      if (!response.ok) {
+        const errorData = await response.json();
+        showToast("error", errorData.message || "Failed to submit test.");
+        return;
+      }
       const data = await response.json();
+      setLoading(false);
       setRefreshKey(prev => prev + 1);
     }
   };
@@ -130,7 +137,7 @@ const answerChecker = (answer) => {
             {idx + 1}
           </button>
         ))}
-        <button type="button" className="ml-auto bg-oxford flex items-center justify-center cursor-pointer text-white px-4 py-2 rounded-lg hover:bg-oxford/80 transition-colors"
+        <button disabled={loading} type="button" className="ml-auto bg-oxford flex items-center justify-center cursor-pointer text-white px-4 py-2 rounded-lg hover:bg-oxford/80 transition-colors"
           onClick={() => {
             onSubmitTest();
             onNavigate('curriculum');

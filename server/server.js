@@ -1,6 +1,6 @@
 require('dotenv').config();
 const connectDB = require('./config/db.config');
-
+const {WebSocketServer} = require('ws');
 const app = require('./app');
 
 const PORT = process.env.PORT || 5000;
@@ -8,8 +8,27 @@ const PORT = process.env.PORT || 5000;
 const startServer = async () => {
     try {
         await connectDB();
-        app.listen(PORT, () => {
-            console.log(`Server is running on port ${PORT}`);
+        const httpServer = app.listen(PORT);
+        const wss = new WebSocketServer({ server: httpServer });
+        wss.on('connection', (ws) => {
+            console.log('New WebSocket connection established.');
+            ws.on('error', (error) => {
+                console.error('WebSocket error:', error);
+            });
+            ws.on('message', (message, isBinary) => {
+                const data = isBinary ? message : message.toString('utf-8');
+                console.log('Received message:', data);
+                // Handle incoming messages here
+                wss.clients.forEach((client) => {
+                    if (client.readyState === ws.OPEN) {
+                        client.send(data);
+                    }
+                });
+            });
+            ws.send('Welcome to the WebSocket server!');
+        });
+        wss.on('close', () => {
+            console.log('WebSocket connection closed.');
         });
     } catch (error) {
         console.error('Error starting the server:', error);

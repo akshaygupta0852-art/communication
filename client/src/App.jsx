@@ -10,6 +10,7 @@ const Admin = lazy(() => import('./pages/Admin')); // Lazy load Admin page
 const TesView = lazy(() => import('./components/TesView')); // Lazy load TesView component
 const Leaderboard = lazy(() => import('./components/Leaderboard')); // Lazy load Leaderboard component
 const Library = lazy(() => import('./components/Library')); // Lazy load Library component
+const Chat = lazy(() => import('./components/Chat')); // Lazy load Chat component
 
 const Valid_Views = [
   'home',
@@ -18,7 +19,8 @@ const Valid_Views = [
   'library',
   'leaderboard',
   'admin',
-  'auth'
+  'auth',
+  'chat'
 ];
 
 // setting initial view based on URL parameter, defaulting to 'home' if not present or invalid
@@ -71,6 +73,7 @@ const App = () => {
             {view === 'polls' && <div>Polls View</div>} */}
             {view === 'admin' && <Admin />}
             {view === 'tests' && <TesView onNavigate={handleNavigate} />}
+            {view === 'chat' && <Suspense fallback={<div>Loading Chat...</div>}><Chat onNavigate={handleNavigate} /></Suspense>}
             {view === 'leaderboard' && <Suspense fallback={<div>Loading Leaderboard...</div>}><Leaderboard /></Suspense>}
           </main>
           <Footer onNavigate={handleNavigate} />
