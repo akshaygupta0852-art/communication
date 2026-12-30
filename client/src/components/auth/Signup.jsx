@@ -12,8 +12,10 @@ const Signup = ({ setAuthMethod, setView }) => {
 
     const [msg, setMsg] = useState('');
     const { setIsLoggedIn, setRole, setStudent } = useData();
+    const { loading, setLoading } = useData();
 
     const handleSubmit = async (e) => {
+        setLoading(true);
         e.preventDefault();
         const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
         if (!username || !rollNo || !email || !password || !branch) {
@@ -61,6 +63,7 @@ const Signup = ({ setAuthMethod, setView }) => {
                 setTimeout(() => setMsg(''), 2000);
                 console.error('Registration failed:', data);
             }
+            setLoading(false);
         } catch (error) { console.error('Error during registration:', error); }
     };
 
@@ -135,7 +138,7 @@ const Signup = ({ setAuthMethod, setView }) => {
             <div className='flex gap-3 h-3 items-center w-full'>
                 <small className='text-xs text-crimson'>{msg}</small>
             </div>
-            <button type='submit' className='bg-oxford text-white font-medium text-sm rounded-md py-1.5 px-3 w-full hover:bg-oxford-dark transition-colors mt-5'>Sign Up</button>
+            <button type='submit' disabled={loading} className='bg-oxford text-white font-medium text-sm rounded-md py-1.5 px-3 w-full hover:bg-oxford-dark transition-colors mt-5'>Sign Up</button>
             <small className='text-xs text-ink-muted'>Already have an account? <span className='text-oxford cursor-pointer hover:underline' onClick={() => setAuthMethod('signin')}>Sign In</span></small>
         </form>
     )
