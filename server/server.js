@@ -1,6 +1,7 @@
 require('dotenv').config();
 const connectDB = require('./config/db.config');
 const {WebSocketServer} = require('ws');
+const MessagesSchema = require('./models/Message.model');
 const app = require('./app');
 
 const PORT = process.env.PORT || 5000;
@@ -15,9 +16,15 @@ const startServer = async () => {
             ws.on('error', (error) => {
                 console.error('WebSocket error:', error);
             });
-            ws.on('message', (message, isBinary) => {
+            ws.on('message', async (message, isBinary) => {
                 const data = isBinary ? message : message.toString('utf-8');
-                console.log('Received message:', data);
+                const ParsedData = JSON.parse(data);
+                const savedMessage = new MessagesSchema({
+                    rollNo : ParsedData.rollNo,
+                    username : ParsedData.username,
+                    message : ParsedData.message
+                });
+                await savedMessage.save();
                 // Handle incoming messages here
                 wss.clients.forEach((client) => {
                     if (client.readyState === ws.OPEN) {

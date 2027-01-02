@@ -14,3 +14,5 @@ const messageSchema = new mongoose.Schema({
         required: true
     }
 });
+const MessagesSchema = mongoose.model('Messages', messageSchema);
+module.exports = MessagesSchema;
