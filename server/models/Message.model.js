@@ -15,7 +15,7 @@ const messageSchema = new mongoose.Schema({
     },
     time : {
         type : String,
-        required : true
+        required : true,
         default : Date.now()
     }
 });

@@ -23,7 +23,7 @@ const startServer = async () => {
                     rollNo : ParsedData.rollNo,
                     username : ParsedData.username,
                     message : ParsedData.message,
-                    time : ParseData.time
+                    time : ParsedData.time
                 });
                 await savedMessage.save();
                 // Handle incoming messages here
