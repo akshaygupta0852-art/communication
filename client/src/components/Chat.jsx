@@ -16,7 +16,7 @@ const Chat = ({ onNavigate }) => {
             return;
         };
         if(ws && ws.readyState === WebSocket.OPEN) {
-            ws.send(JSON.stringify({ rollNo: student.rollNo, username: student.username, message: messages }));
+            ws.send(JSON.stringify({ rollNo: student.rollNo, username: student.username, message: messages, time: Date.now() }));
             setMessages('');
         }
     };

@@ -12,6 +12,11 @@ const messageSchema = new mongoose.Schema({
     message: {
         type: String,
         required: true
+    },
+    time : {
+        type : String,
+        required : true
+        default : Date.now()
     }
 });
 const MessagesSchema = mongoose.model('Messages', messageSchema);

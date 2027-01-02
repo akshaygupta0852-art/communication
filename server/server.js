@@ -22,7 +22,8 @@ const startServer = async () => {
                 const savedMessage = new MessagesSchema({
                     rollNo : ParsedData.rollNo,
                     username : ParsedData.username,
-                    message : ParsedData.message
+                    message : ParsedData.message,
+                    time : ParseData.time
                 });
                 await savedMessage.save();
                 // Handle incoming messages here
